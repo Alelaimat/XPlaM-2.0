@@ -30,7 +30,7 @@ COPYRIGHT = f"© {YEAR} {AUTHOR}"
 LICENSE_SPDX = "AGPL-3.0-or-later"
 LICENSE_NAME = "GNU Affero General Public License v3.0 or later"
 LICENSE_URL = "https://www.gnu.org/licenses/agpl-3.0.html"
-SOURCE_URL = ""             # the public source-code repository, e.g. "https://github.com/<user>/xplam"
+SOURCE_URL = "https://github.com/Alelaimat/XPlaM-2.0"           # the public source-code repository, e.g. "https://github.com/<user>/xplam"
 LICENSE_NOTICE = ("XPlaM 2.0 is free software: you can redistribute it and/or modify it under the terms of the "
                   "GNU Affero General Public License as published by the Free Software Foundation, either "
                   "version 3 of the License, or (at your option) any later version.")

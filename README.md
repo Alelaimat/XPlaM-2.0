@@ -68,9 +68,10 @@ XPlaM 2.0 ships as a Windows desktop application and a command-line interface (C
 
 ### Option A: Desktop application (from source)
 
-1. Install [Python 3.10 or later](https://www.python.org/downloads/windows/). During setup, select **Add python.exe to PATH**.
-2. Extract the XPlaM package to a folder of your choice.
-3. Double-click `Start XPlaM.bat`.
+1. Download the source code from https://github.com/Alelaimat/XPlaM-2.0 (**Code → Download ZIP**), or the latest release from https://github.com/Alelaimat/XPlaM-2.0/releases.
+2. Install [Python 3.10 or later](https://www.python.org/downloads/windows/). During setup, select **Add python.exe to PATH**.
+3. Extract the XPlaM package to a folder of your choice.
+4. Double-click `Start XPlaM.bat`.
 
 On first launch, the script creates an isolated virtual environment in `.venv\` and installs all dependencies. Subsequent launches start immediately.
 
@@ -478,6 +479,8 @@ If you use XPlaM 2.0 in research, please cite the following publications. BibTeX
 ## Licence
 
 Copyright © 2026 Ahmad Alelaimat.
+
+Source code: https://github.com/Alelaimat/XPlaM-2.0
 
 XPlaM 2.0 is free software: you can redistribute it and/or modify it under the terms of the [GNU Affero General Public License v3.0 or later](LICENSE) (AGPL-3.0-or-later).
 

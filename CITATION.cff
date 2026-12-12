@@ -3,6 +3,7 @@ message: "If you use XPlaM 2.0, please cite it and the papers it is based on."
 title: "XPlaM 2.0"
 version: "2.0.0"
 license: AGPL-3.0-or-later
+repository-code: "https://github.com/Alelaimat/XPlaM-2.0"
 date-released: "2026-12-11"
 authors:
   - family-names: "Alelaimat"
