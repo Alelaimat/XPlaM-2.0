@@ -11,6 +11,8 @@ XPlaM 2.0 turns operational data and written procedures into BPMN 2.0 process mo
 
 XPlaM 2.0 ships as a Windows desktop application and a command-line interface (CLI) that share the same processing engine.
 
+**Documentation:** the full user and technical manual, with screenshots, is in [docs/XPlaM-2.0-Documentation.pdf](docs/XPlaM-2.0-Documentation.pdf).
+
 ---
 
 ## Contents
@@ -453,6 +455,7 @@ XPlaM/
 ├── xplam_explain/        Processing engine and CLI: log and model loading, mining,
 │                         explanation generation, text extraction, AI reader, reports
 ├── tools/                Evaluation scripts
+├── docs/                 User and technical documentation (PDF)
 ├── examples/             Example logs, models, configurations and documents
 ├── licenses/             Full licence texts of third-party components
 ├── Start XPlaM.bat       Launch the desktop application from source
