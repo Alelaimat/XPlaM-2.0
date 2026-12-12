@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://xplam.org/explainable" exporter="XPlaM-Explain" exporterVersion="2.1">
+  <bpmn:process id="Process_1" name="IT incident resolution — explained" isExecutable="false">
+    <bpmn:task id="id5f037acb-a301-4822-b0f5-68f3edfa0e1d" name="Forward Ticket">
+      <bpmn:documentation>Forward Ticket is done because the ticket has been escalated and senior staff are available to take it (this held in 100% of the 203 times it ran).</bpmn:documentation>
+      <bpmn:incoming>idff703c02-fe39-4409-b9ac-f2f94328622f</bpmn:incoming>
+      <bpmn:outgoing>id87f3b6cb-b25d-4315-a765-909db43699aa</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="idf5bc31f6-9b11-4786-a467-216d81ecd637" name="Detect Issue">
+      <bpmn:documentation>Detect Issue is done because a ticket has been logged for the request (this held in 100% of the 1000 times it ran).</bpmn:documentation>
+      <bpmn:incoming>idb757962a-245a-4db3-92cc-8331845bf5ea</bpmn:incoming>
+      <bpmn:outgoing>id7703b788-7a54-40a9-ad89-90a25496170f</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="idc2ef0941-cbf6-4ae1-932c-96fb72bd62d4" name="Link Record">
+      <bpmn:documentation>Link Record is done because a problem record has been created (this held in 100% of the 185 times it ran).</bpmn:documentation>
+      <bpmn:incoming>idfe0c6bd5-2278-482f-8bd7-f52f1a748588</bpmn:incoming>
+      <bpmn:outgoing>ide7a78fe6-8afa-4f49-9a5d-587538defef5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="id8b35aa99-1f7e-4c62-9a07-76c1a24e627b" gatewayDirection="Diverging">
+      <bpmn:incoming>idd44b06cf-5c65-4051-a0bc-1ac8a789dcc0</bpmn:incoming>
+      <bpmn:outgoing>idc686bfc3-dc7b-40ee-b1b5-63080bfa911c</bpmn:outgoing>
+      <bpmn:outgoing>id7e196f93-d0ea-4806-ae0c-4b7625121a29</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="id8453f817-6493-42d6-ab1a-742335414352" name="Create Record">
+      <bpmn:documentation>Create Record is done because the ticket has been escalated and no senior staff are available (this held in 100% of the 185 times it ran).</bpmn:documentation>
+      <bpmn:incoming>id2c8f4114-5c20-442f-beae-0978e4b5c017</bpmn:incoming>
+      <bpmn:outgoing>idfe0c6bd5-2278-482f-8bd7-f52f1a748588</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="idc933458d-b1f7-43a3-8725-d5f160c0fa38" name="Apply Fix">
+      <bpmn:documentation>Apply Fix is done because the root cause has been identified and a known fix exists for it (this held in 97% of the 612 times it ran).</bpmn:documentation>
+      <bpmn:incoming>id8eb82dd0-daab-47b2-9219-a44c4737ac29</bpmn:incoming>
+      <bpmn:outgoing>id466cca40-1acd-4845-86f8-980788fca7c9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="id279efd84-094b-43c5-8c18-c8766ec8a230" gatewayDirection="Diverging">
+      <bpmn:incoming>id6a3056d9-b010-48d5-aef6-bcec6ae7fe98</bpmn:incoming>
+      <bpmn:outgoing>idff703c02-fe39-4409-b9ac-f2f94328622f</bpmn:outgoing>
+      <bpmn:outgoing>id2c8f4114-5c20-442f-beae-0978e4b5c017</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:startEvent id="id0657c693-ebab-4a72-a7e9-358911cbed83" name="start">
+      <bpmn:outgoing>id542e839a-40c8-41df-8769-ded205713059</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="id50cb64f9-af59-43ed-8ca3-10a8d6a621a8" name="Verify Issue">
+      <bpmn:documentation>Verify Issue is done because the symptoms have been observed (this held in 100% of the 1000 times it ran). It matters for what comes next: either Escalate Ticket or Isolate Cause needs a confirmed issue.</bpmn:documentation>
+      <bpmn:incoming>id7703b788-7a54-40a9-ad89-90a25496170f</bpmn:incoming>
+      <bpmn:outgoing>idd44b06cf-5c65-4051-a0bc-1ac8a789dcc0</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="id7849b032-29af-4c45-b162-c6bfbeffd60d" name="Isolate Cause">
+      <bpmn:documentation>Isolate Cause is done because Apply Fix needs an identified root cause. It can start because the issue has been confirmed as real and a known fix exists for it (this held in 100% of the 612 times it ran).</bpmn:documentation>
+      <bpmn:incoming>id7e196f93-d0ea-4806-ae0c-4b7625121a29</bpmn:incoming>
+      <bpmn:outgoing>id8eb82dd0-daab-47b2-9219-a44c4737ac29</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="idc5dc45a6-fb4b-407a-92a3-a3dc247531cb" name="Escalate Ticket">
+      <bpmn:documentation>Escalate Ticket is done because the issue has been confirmed as real and no known fix is available (this held in 100% of the 388 times it ran). It matters for what comes next: either Forward Ticket or Create Record needs an escalated ticket.</bpmn:documentation>
+      <bpmn:incoming>idc686bfc3-dc7b-40ee-b1b5-63080bfa911c</bpmn:incoming>
+      <bpmn:outgoing>id6a3056d9-b010-48d5-aef6-bcec6ae7fe98</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="idfcd34d5c-beb0-49bd-b576-c5f76e4b0ff2" name="end">
+      <bpmn:incoming>id65569ee9-e6c4-43e7-99b9-6179144fcdb6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="id3205957b-ba4f-4345-aadb-78160a7ae1d0" name="Close Ticket">
+      <bpmn:documentation>Close Ticket is done because the issue has been resolved, delegated or documented (this held in 100% of the 1000 times it ran). Its purpose is to end the incident lifecycle.</bpmn:documentation>
+      <bpmn:incoming>id3e839763-ef09-4085-b6eb-947e16c9c71e</bpmn:incoming>
+      <bpmn:outgoing>id65569ee9-e6c4-43e7-99b9-6179144fcdb6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="id01e8d2f8-12d1-4512-840a-2478766ac917" gatewayDirection="Converging">
+      <bpmn:incoming>id87f3b6cb-b25d-4315-a765-909db43699aa</bpmn:incoming>
+      <bpmn:incoming>ide7a78fe6-8afa-4f49-9a5d-587538defef5</bpmn:incoming>
+      <bpmn:outgoing>ida3554576-53a7-49d0-a0f4-b8b1a8a3b409</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="id4b7b9cef-188a-4b94-b3c0-78c5967a4979" gatewayDirection="Converging">
+      <bpmn:incoming>ida3554576-53a7-49d0-a0f4-b8b1a8a3b409</bpmn:incoming>
+      <bpmn:incoming>id466cca40-1acd-4845-86f8-980788fca7c9</bpmn:incoming>
+      <bpmn:outgoing>id3e839763-ef09-4085-b6eb-947e16c9c71e</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="idee2d5a85-c52f-4139-8ed8-6195b8c83168" name="Log Ticket">
+      <bpmn:documentation>Log Ticket is done to register the incident so that it can be handled.</bpmn:documentation>
+      <bpmn:incoming>id542e839a-40c8-41df-8769-ded205713059</bpmn:incoming>
+      <bpmn:outgoing>idb757962a-245a-4db3-92cc-8331845bf5ea</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="id8eb82dd0-daab-47b2-9219-a44c4737ac29" sourceRef="id7849b032-29af-4c45-b162-c6bfbeffd60d" targetRef="idc933458d-b1f7-43a3-8725-d5f160c0fa38" />
+    <bpmn:sequenceFlow id="idb757962a-245a-4db3-92cc-8331845bf5ea" sourceRef="idee2d5a85-c52f-4139-8ed8-6195b8c83168" targetRef="idf5bc31f6-9b11-4786-a467-216d81ecd637" />
+    <bpmn:sequenceFlow id="id87f3b6cb-b25d-4315-a765-909db43699aa" sourceRef="id5f037acb-a301-4822-b0f5-68f3edfa0e1d" targetRef="id01e8d2f8-12d1-4512-840a-2478766ac917" />
+    <bpmn:sequenceFlow id="ida3554576-53a7-49d0-a0f4-b8b1a8a3b409" sourceRef="id01e8d2f8-12d1-4512-840a-2478766ac917" targetRef="id4b7b9cef-188a-4b94-b3c0-78c5967a4979" />
+    <bpmn:sequenceFlow id="id466cca40-1acd-4845-86f8-980788fca7c9" sourceRef="idc933458d-b1f7-43a3-8725-d5f160c0fa38" targetRef="id4b7b9cef-188a-4b94-b3c0-78c5967a4979" />
+    <bpmn:sequenceFlow id="idfe0c6bd5-2278-482f-8bd7-f52f1a748588" sourceRef="id8453f817-6493-42d6-ab1a-742335414352" targetRef="idc2ef0941-cbf6-4ae1-932c-96fb72bd62d4" />
+    <bpmn:sequenceFlow id="idff703c02-fe39-4409-b9ac-f2f94328622f" sourceRef="id279efd84-094b-43c5-8c18-c8766ec8a230" targetRef="id5f037acb-a301-4822-b0f5-68f3edfa0e1d" name="senior staff are available to take it (52%)" />
+    <bpmn:sequenceFlow id="idc686bfc3-dc7b-40ee-b1b5-63080bfa911c" sourceRef="id8b35aa99-1f7e-4c62-9a07-76c1a24e627b" targetRef="idc5dc45a6-fb4b-407a-92a3-a3dc247531cb" name="no known fix is available (39%)" />
+    <bpmn:sequenceFlow id="idd44b06cf-5c65-4051-a0bc-1ac8a789dcc0" sourceRef="id50cb64f9-af59-43ed-8ca3-10a8d6a621a8" targetRef="id8b35aa99-1f7e-4c62-9a07-76c1a24e627b" />
+    <bpmn:sequenceFlow id="id3e839763-ef09-4085-b6eb-947e16c9c71e" sourceRef="id4b7b9cef-188a-4b94-b3c0-78c5967a4979" targetRef="id3205957b-ba4f-4345-aadb-78160a7ae1d0" />
+    <bpmn:sequenceFlow id="id7e196f93-d0ea-4806-ae0c-4b7625121a29" sourceRef="id8b35aa99-1f7e-4c62-9a07-76c1a24e627b" targetRef="id7849b032-29af-4c45-b162-c6bfbeffd60d" name="a known fix exists for it (61%)" />
+    <bpmn:sequenceFlow id="ide7a78fe6-8afa-4f49-9a5d-587538defef5" sourceRef="idc2ef0941-cbf6-4ae1-932c-96fb72bd62d4" targetRef="id01e8d2f8-12d1-4512-840a-2478766ac917" />
+    <bpmn:sequenceFlow id="id7703b788-7a54-40a9-ad89-90a25496170f" sourceRef="idf5bc31f6-9b11-4786-a467-216d81ecd637" targetRef="id50cb64f9-af59-43ed-8ca3-10a8d6a621a8" />
+    <bpmn:sequenceFlow id="id65569ee9-e6c4-43e7-99b9-6179144fcdb6" sourceRef="id3205957b-ba4f-4345-aadb-78160a7ae1d0" targetRef="idfcd34d5c-beb0-49bd-b576-c5f76e4b0ff2" />
+    <bpmn:sequenceFlow id="id2c8f4114-5c20-442f-beae-0978e4b5c017" sourceRef="id279efd84-094b-43c5-8c18-c8766ec8a230" targetRef="id8453f817-6493-42d6-ab1a-742335414352" name="no senior staff are available (48%)" />
+    <bpmn:sequenceFlow id="id542e839a-40c8-41df-8769-ded205713059" sourceRef="id0657c693-ebab-4a72-a7e9-358911cbed83" targetRef="idee2d5a85-c52f-4139-8ed8-6195b8c83168" />
+    <bpmn:sequenceFlow id="id6a3056d9-b010-48d5-aef6-bcec6ae7fe98" sourceRef="idc5dc45a6-fb4b-407a-92a3-a3dc247531cb" targetRef="id279efd84-094b-43c5-8c18-c8766ec8a230" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_1">
+    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Process_1">
+      <bpmndi:BPMNShape id="id5f037acb-a301-4822-b0f5-68f3edfa0e1d_di" bpmnElement="id5f037acb-a301-4822-b0f5-68f3edfa0e1d"><dc:Bounds x="1221" y="80" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="idf5bc31f6-9b11-4786-a467-216d81ecd637_di" bpmnElement="idf5bc31f6-9b11-4786-a467-216d81ecd637"><dc:Bounds x="356" y="226" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="idc2ef0941-cbf6-4ae1-932c-96fb72bd62d4_di" bpmnElement="idc2ef0941-cbf6-4ae1-932c-96fb72bd62d4"><dc:Bounds x="1406" y="215" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="id8b35aa99-1f7e-4c62-9a07-76c1a24e627b_di" bpmnElement="id8b35aa99-1f7e-4c62-9a07-76c1a24e627b" isMarkerVisible="true"><dc:Bounds x="726" y="241" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="id8453f817-6493-42d6-ab1a-742335414352_di" bpmnElement="id8453f817-6493-42d6-ab1a-742335414352"><dc:Bounds x="1221" y="215" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="idc933458d-b1f7-43a3-8725-d5f160c0fa38_di" bpmnElement="idc933458d-b1f7-43a3-8725-d5f160c0fa38"><dc:Bounds x="1036" y="328" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="id279efd84-094b-43c5-8c18-c8766ec8a230_di" bpmnElement="id279efd84-094b-43c5-8c18-c8766ec8a230" isMarkerVisible="true"><dc:Bounds x="1066" y="185" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="id0657c693-ebab-4a72-a7e9-358911cbed83_di" bpmnElement="id0657c693-ebab-4a72-a7e9-358911cbed83"><dc:Bounds x="60" y="248" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="id50cb64f9-af59-43ed-8ca3-10a8d6a621a8_di" bpmnElement="id50cb64f9-af59-43ed-8ca3-10a8d6a621a8"><dc:Bounds x="541" y="226" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="id7849b032-29af-4c45-b162-c6bfbeffd60d_di" bpmnElement="id7849b032-29af-4c45-b162-c6bfbeffd60d"><dc:Bounds x="851" y="305" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="idc5dc45a6-fb4b-407a-92a3-a3dc247531cb_di" bpmnElement="idc5dc45a6-fb4b-407a-92a3-a3dc247531cb"><dc:Bounds x="851" y="170" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="idfcd34d5c-beb0-49bd-b576-c5f76e4b0ff2_di" bpmnElement="idfcd34d5c-beb0-49bd-b576-c5f76e4b0ff2"><dc:Bounds x="2026" y="248" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="id3205957b-ba4f-4345-aadb-78160a7ae1d0_di" bpmnElement="id3205957b-ba4f-4345-aadb-78160a7ae1d0"><dc:Bounds x="1841" y="226" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="id01e8d2f8-12d1-4512-840a-2478766ac917_di" bpmnElement="id01e8d2f8-12d1-4512-840a-2478766ac917" isMarkerVisible="true"><dc:Bounds x="1591" y="230" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="id4b7b9cef-188a-4b94-b3c0-78c5967a4979_di" bpmnElement="id4b7b9cef-188a-4b94-b3c0-78c5967a4979" isMarkerVisible="true"><dc:Bounds x="1716" y="241" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="idee2d5a85-c52f-4139-8ed8-6195b8c83168_di" bpmnElement="idee2d5a85-c52f-4139-8ed8-6195b8c83168"><dc:Bounds x="171" y="226" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="id8eb82dd0-daab-47b2-9219-a44c4737ac29_di" bpmnElement="id8eb82dd0-daab-47b2-9219-a44c4737ac29"><di:waypoint x="961" y="345" /><di:waypoint x="998" y="345" /><di:waypoint x="998" y="368" /><di:waypoint x="1036" y="368" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="idb757962a-245a-4db3-92cc-8331845bf5ea_di" bpmnElement="idb757962a-245a-4db3-92cc-8331845bf5ea"><di:waypoint x="281" y="266" /><di:waypoint x="356" y="266" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="id87f3b6cb-b25d-4315-a765-909db43699aa_di" bpmnElement="id87f3b6cb-b25d-4315-a765-909db43699aa"><di:waypoint x="1331" y="120" /><di:waypoint x="1616" y="120" /><di:waypoint x="1616" y="230" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ida3554576-53a7-49d0-a0f4-b8b1a8a3b409_di" bpmnElement="ida3554576-53a7-49d0-a0f4-b8b1a8a3b409"><di:waypoint x="1616" y="280" /><di:waypoint x="1741" y="280" /><di:waypoint x="1741" y="242" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="id466cca40-1acd-4845-86f8-980788fca7c9_di" bpmnElement="id466cca40-1acd-4845-86f8-980788fca7c9"><di:waypoint x="1146" y="368" /><di:waypoint x="1211" y="368" /><di:waypoint x="1211" y="390" /><di:waypoint x="1741" y="390" /><di:waypoint x="1741" y="292" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="idfe0c6bd5-2278-482f-8bd7-f52f1a748588_di" bpmnElement="idfe0c6bd5-2278-482f-8bd7-f52f1a748588"><di:waypoint x="1331" y="255" /><di:waypoint x="1406" y="255" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="idff703c02-fe39-4409-b9ac-f2f94328622f_di" bpmnElement="idff703c02-fe39-4409-b9ac-f2f94328622f"><di:waypoint x="1091" y="185" /><di:waypoint x="1091" y="120" /><di:waypoint x="1221" y="120" /><bpmndi:BPMNLabel><dc:Bounds x="1095" y="90" width="122" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="idc686bfc3-dc7b-40ee-b1b5-63080bfa911c_di" bpmnElement="idc686bfc3-dc7b-40ee-b1b5-63080bfa911c"><di:waypoint x="751" y="242" /><di:waypoint x="751" y="210" /><di:waypoint x="851" y="210" /><bpmndi:BPMNLabel><dc:Bounds x="755" y="180" width="92" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="idd44b06cf-5c65-4051-a0bc-1ac8a789dcc0_di" bpmnElement="idd44b06cf-5c65-4051-a0bc-1ac8a789dcc0"><di:waypoint x="651" y="266" /><di:waypoint x="726" y="266" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="id3e839763-ef09-4085-b6eb-947e16c9c71e_di" bpmnElement="id3e839763-ef09-4085-b6eb-947e16c9c71e"><di:waypoint x="1766" y="266" /><di:waypoint x="1841" y="266" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="id7e196f93-d0ea-4806-ae0c-4b7625121a29_di" bpmnElement="id7e196f93-d0ea-4806-ae0c-4b7625121a29"><di:waypoint x="751" y="292" /><di:waypoint x="751" y="345" /><di:waypoint x="851" y="345" /><bpmndi:BPMNLabel><dc:Bounds x="755" y="315" width="92" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ide7a78fe6-8afa-4f49-9a5d-587538defef5_di" bpmnElement="ide7a78fe6-8afa-4f49-9a5d-587538defef5"><di:waypoint x="1516" y="255" /><di:waypoint x="1591" y="255" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="id7703b788-7a54-40a9-ad89-90a25496170f_di" bpmnElement="id7703b788-7a54-40a9-ad89-90a25496170f"><di:waypoint x="466" y="266" /><di:waypoint x="541" y="266" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="id65569ee9-e6c4-43e7-99b9-6179144fcdb6_di" bpmnElement="id65569ee9-e6c4-43e7-99b9-6179144fcdb6"><di:waypoint x="1951" y="266" /><di:waypoint x="2026" y="266" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="id2c8f4114-5c20-442f-beae-0978e4b5c017_di" bpmnElement="id2c8f4114-5c20-442f-beae-0978e4b5c017"><di:waypoint x="1091" y="235" /><di:waypoint x="1091" y="255" /><di:waypoint x="1221" y="255" /><bpmndi:BPMNLabel><dc:Bounds x="1095" y="225" width="122" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="id542e839a-40c8-41df-8769-ded205713059_di" bpmnElement="id542e839a-40c8-41df-8769-ded205713059"><di:waypoint x="96" y="266" /><di:waypoint x="171" y="266" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="id6a3056d9-b010-48d5-aef6-bcec6ae7fe98_di" bpmnElement="id6a3056d9-b010-48d5-aef6-bcec6ae7fe98"><di:waypoint x="961" y="210" /><di:waypoint x="1066" y="210" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

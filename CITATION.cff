@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use XPlaM 2.0, please cite it and the papers it is based on."
+title: "XPlaM 2.0"
+version: "2.0.0"
+license: AGPL-3.0-or-later
+date-released: "2026-12-11"
+authors:
+  - family-names: "Alelaimat"
+    given-names: "Ahmad"
+keywords:
+  - process mining
+  - explainability
+  - explainable processes
+  - BPMN
+references:
+  - type: article
+    title: "XPlaM: A toolkit for automating the acquisition of BDI agent-based Digital Twins of organizations"
+    authors:
+      - {family-names: "Alelaimat", given-names: "Ahmad"}
+      - {family-names: "Ghose", given-names: "Aditya"}
+      - {family-names: "Dam", given-names: "Hoa Khanh"}
+    journal: "Computers in Industry"
+    volume: 145
+    start: "103805"
+    year: 2023
+    publisher: {name: "Elsevier"}
+  - type: conference-paper
+    title: "Mining and validating belief-based agent explanations"
+    authors:
+      - {family-names: "Alelaimat", given-names: "Ahmad"}
+      - {family-names: "Ghose", given-names: "Aditya"}
+      - {family-names: "Dam", given-names: "Hoa Khanh"}
+    collection-title: "International Workshop on Explainable, Transparent Autonomous Agents and Multi-Agent Systems"
+    start: 3
+    end: 17
+    year: 2023
+    publisher: {name: "Springer"}
+  - type: conference-paper
+    title: "Explainable Execution of Socio-Technical Processes"
+    authors:
+      - {family-names: "Alelaimat", given-names: "Ahmad"}
+      - {family-names: "Hussein", given-names: "Fairouz"}
+      - {family-names: "Aljaafreh", given-names: "Ali"}
+    collection-title: "2025 IEEE International Conference on E-Business Engineering (ICEBE)"
+    start: 138
+    end: 143
+    year: 2025
+    publisher: {name: "IEEE"}

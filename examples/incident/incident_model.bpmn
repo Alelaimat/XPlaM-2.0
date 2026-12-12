@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.signavio.com/bpmn20" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath">
+	<bpmn:process id="id48d6b874-9b48-4a2c-ae19-d4ff694502d2" isClosed="false" isExecutable="false" processType="None">
+		<bpmn:task id="id5f037acb-a301-4822-b0f5-68f3edfa0e1d" name="Forward Ticket">
+			<bpmn:incoming>idff703c02-fe39-4409-b9ac-f2f94328622f</bpmn:incoming>
+			<bpmn:outgoing>id87f3b6cb-b25d-4315-a765-909db43699aa</bpmn:outgoing>
+		</bpmn:task>
+		<bpmn:task id="idf5bc31f6-9b11-4786-a467-216d81ecd637" name="Detect Issue">
+			<bpmn:incoming>idb757962a-245a-4db3-92cc-8331845bf5ea</bpmn:incoming>
+			<bpmn:outgoing>id7703b788-7a54-40a9-ad89-90a25496170f</bpmn:outgoing>
+		</bpmn:task>
+		<bpmn:task id="idc2ef0941-cbf6-4ae1-932c-96fb72bd62d4" name="Link Record">
+			<bpmn:incoming>idfe0c6bd5-2278-482f-8bd7-f52f1a748588</bpmn:incoming>
+			<bpmn:outgoing>ide7a78fe6-8afa-4f49-9a5d-587538defef5</bpmn:outgoing>
+		</bpmn:task>
+		<bpmn:exclusiveGateway id="id8b35aa99-1f7e-4c62-9a07-76c1a24e627b" gatewayDirection="Diverging" name="">
+			<bpmn:incoming>idd44b06cf-5c65-4051-a0bc-1ac8a789dcc0</bpmn:incoming>
+			<bpmn:outgoing>id7e196f93-d0ea-4806-ae0c-4b7625121a29</bpmn:outgoing>
+			<bpmn:outgoing>idc686bfc3-dc7b-40ee-b1b5-63080bfa911c</bpmn:outgoing>
+		</bpmn:exclusiveGateway>
+		<bpmn:task id="id8453f817-6493-42d6-ab1a-742335414352" name="Create Record">
+			<bpmn:incoming>id2c8f4114-5c20-442f-beae-0978e4b5c017</bpmn:incoming>
+			<bpmn:outgoing>idfe0c6bd5-2278-482f-8bd7-f52f1a748588</bpmn:outgoing>
+		</bpmn:task>
+		<bpmn:task id="idc933458d-b1f7-43a3-8725-d5f160c0fa38" name="Apply Fix">
+			<bpmn:incoming>id8eb82dd0-daab-47b2-9219-a44c4737ac29</bpmn:incoming>
+			<bpmn:outgoing>id466cca40-1acd-4845-86f8-980788fca7c9</bpmn:outgoing>
+		</bpmn:task>
+		<bpmn:exclusiveGateway id="id279efd84-094b-43c5-8c18-c8766ec8a230" gatewayDirection="Diverging" name="">
+			<bpmn:incoming>id6a3056d9-b010-48d5-aef6-bcec6ae7fe98</bpmn:incoming>
+			<bpmn:outgoing>idff703c02-fe39-4409-b9ac-f2f94328622f</bpmn:outgoing>
+			<bpmn:outgoing>id2c8f4114-5c20-442f-beae-0978e4b5c017</bpmn:outgoing>
+		</bpmn:exclusiveGateway>
+		<bpmn:startEvent id="id0657c693-ebab-4a72-a7e9-358911cbed83" isInterrupting="true" name="start" parallelMultiple="false">
+			<bpmn:outgoing>id542e839a-40c8-41df-8769-ded205713059</bpmn:outgoing>
+		</bpmn:startEvent>
+		<bpmn:task id="id50cb64f9-af59-43ed-8ca3-10a8d6a621a8" name="Verify Issue">
+			<bpmn:incoming>id7703b788-7a54-40a9-ad89-90a25496170f</bpmn:incoming>
+			<bpmn:outgoing>idd44b06cf-5c65-4051-a0bc-1ac8a789dcc0</bpmn:outgoing>
+		</bpmn:task>
+		<bpmn:task id="id7849b032-29af-4c45-b162-c6bfbeffd60d" name="Isolate Cause">
+			<bpmn:incoming>id7e196f93-d0ea-4806-ae0c-4b7625121a29</bpmn:incoming>
+			<bpmn:outgoing>id8eb82dd0-daab-47b2-9219-a44c4737ac29</bpmn:outgoing>
+		</bpmn:task>
+		<bpmn:task id="idc5dc45a6-fb4b-407a-92a3-a3dc247531cb" name="Escalate Ticket">
+			<bpmn:incoming>idc686bfc3-dc7b-40ee-b1b5-63080bfa911c</bpmn:incoming>
+			<bpmn:outgoing>id6a3056d9-b010-48d5-aef6-bcec6ae7fe98</bpmn:outgoing>
+		</bpmn:task>
+		<bpmn:endEvent id="idfcd34d5c-beb0-49bd-b576-c5f76e4b0ff2" name="end">
+			<bpmn:incoming>id65569ee9-e6c4-43e7-99b9-6179144fcdb6</bpmn:incoming>
+		</bpmn:endEvent>
+		<bpmn:task id="id3205957b-ba4f-4345-aadb-78160a7ae1d0" name="Close Ticket">
+			<bpmn:incoming>id3e839763-ef09-4085-b6eb-947e16c9c71e</bpmn:incoming>
+			<bpmn:outgoing>id65569ee9-e6c4-43e7-99b9-6179144fcdb6</bpmn:outgoing>
+		</bpmn:task>
+		<bpmn:exclusiveGateway id="id01e8d2f8-12d1-4512-840a-2478766ac917" gatewayDirection="Converging" name="">
+			<bpmn:incoming>id87f3b6cb-b25d-4315-a765-909db43699aa</bpmn:incoming>
+			<bpmn:incoming>ide7a78fe6-8afa-4f49-9a5d-587538defef5</bpmn:incoming>
+			<bpmn:outgoing>ida3554576-53a7-49d0-a0f4-b8b1a8a3b409</bpmn:outgoing>
+		</bpmn:exclusiveGateway>
+		<bpmn:exclusiveGateway id="id4b7b9cef-188a-4b94-b3c0-78c5967a4979" gatewayDirection="Converging" name="">
+			<bpmn:incoming>id466cca40-1acd-4845-86f8-980788fca7c9</bpmn:incoming>
+			<bpmn:incoming>ida3554576-53a7-49d0-a0f4-b8b1a8a3b409</bpmn:incoming>
+			<bpmn:outgoing>id3e839763-ef09-4085-b6eb-947e16c9c71e</bpmn:outgoing>
+		</bpmn:exclusiveGateway>
+		<bpmn:task id="idee2d5a85-c52f-4139-8ed8-6195b8c83168" name="Log Ticket">
+			<bpmn:incoming>id542e839a-40c8-41df-8769-ded205713059</bpmn:incoming>
+			<bpmn:outgoing>idb757962a-245a-4db3-92cc-8331845bf5ea</bpmn:outgoing>
+		</bpmn:task>
+		<bpmn:sequenceFlow id="id8eb82dd0-daab-47b2-9219-a44c4737ac29" name="" sourceRef="id7849b032-29af-4c45-b162-c6bfbeffd60d" targetRef="idc933458d-b1f7-43a3-8725-d5f160c0fa38"/>
+		<bpmn:sequenceFlow id="idb757962a-245a-4db3-92cc-8331845bf5ea" name="" sourceRef="idee2d5a85-c52f-4139-8ed8-6195b8c83168" targetRef="idf5bc31f6-9b11-4786-a467-216d81ecd637"/>
+		<bpmn:sequenceFlow id="id87f3b6cb-b25d-4315-a765-909db43699aa" name="" sourceRef="id5f037acb-a301-4822-b0f5-68f3edfa0e1d" targetRef="id01e8d2f8-12d1-4512-840a-2478766ac917"/>
+		<bpmn:sequenceFlow id="ida3554576-53a7-49d0-a0f4-b8b1a8a3b409" name="" sourceRef="id01e8d2f8-12d1-4512-840a-2478766ac917" targetRef="id4b7b9cef-188a-4b94-b3c0-78c5967a4979"/>
+		<bpmn:sequenceFlow id="id466cca40-1acd-4845-86f8-980788fca7c9" name="" sourceRef="idc933458d-b1f7-43a3-8725-d5f160c0fa38" targetRef="id4b7b9cef-188a-4b94-b3c0-78c5967a4979"/>
+		<bpmn:sequenceFlow id="idfe0c6bd5-2278-482f-8bd7-f52f1a748588" name="" sourceRef="id8453f817-6493-42d6-ab1a-742335414352" targetRef="idc2ef0941-cbf6-4ae1-932c-96fb72bd62d4"/>
+		<bpmn:sequenceFlow id="idff703c02-fe39-4409-b9ac-f2f94328622f" name="" sourceRef="id279efd84-094b-43c5-8c18-c8766ec8a230" targetRef="id5f037acb-a301-4822-b0f5-68f3edfa0e1d"/>
+		<bpmn:sequenceFlow id="idc686bfc3-dc7b-40ee-b1b5-63080bfa911c" name="" sourceRef="id8b35aa99-1f7e-4c62-9a07-76c1a24e627b" targetRef="idc5dc45a6-fb4b-407a-92a3-a3dc247531cb"/>
+		<bpmn:sequenceFlow id="idd44b06cf-5c65-4051-a0bc-1ac8a789dcc0" name="" sourceRef="id50cb64f9-af59-43ed-8ca3-10a8d6a621a8" targetRef="id8b35aa99-1f7e-4c62-9a07-76c1a24e627b"/>
+		<bpmn:sequenceFlow id="id3e839763-ef09-4085-b6eb-947e16c9c71e" name="" sourceRef="id4b7b9cef-188a-4b94-b3c0-78c5967a4979" targetRef="id3205957b-ba4f-4345-aadb-78160a7ae1d0"/>
+		<bpmn:sequenceFlow id="id7e196f93-d0ea-4806-ae0c-4b7625121a29" name="" sourceRef="id8b35aa99-1f7e-4c62-9a07-76c1a24e627b" targetRef="id7849b032-29af-4c45-b162-c6bfbeffd60d"/>
+		<bpmn:sequenceFlow id="ide7a78fe6-8afa-4f49-9a5d-587538defef5" name="" sourceRef="idc2ef0941-cbf6-4ae1-932c-96fb72bd62d4" targetRef="id01e8d2f8-12d1-4512-840a-2478766ac917"/>
+		<bpmn:sequenceFlow id="id7703b788-7a54-40a9-ad89-90a25496170f" name="" sourceRef="idf5bc31f6-9b11-4786-a467-216d81ecd637" targetRef="id50cb64f9-af59-43ed-8ca3-10a8d6a621a8"/>
+		<bpmn:sequenceFlow id="id65569ee9-e6c4-43e7-99b9-6179144fcdb6" name="" sourceRef="id3205957b-ba4f-4345-aadb-78160a7ae1d0" targetRef="idfcd34d5c-beb0-49bd-b576-c5f76e4b0ff2"/>
+		<bpmn:sequenceFlow id="id2c8f4114-5c20-442f-beae-0978e4b5c017" name="" sourceRef="id279efd84-094b-43c5-8c18-c8766ec8a230" targetRef="id8453f817-6493-42d6-ab1a-742335414352"/>
+		<bpmn:sequenceFlow id="id542e839a-40c8-41df-8769-ded205713059" name="" sourceRef="id0657c693-ebab-4a72-a7e9-358911cbed83" targetRef="idee2d5a85-c52f-4139-8ed8-6195b8c83168"/>
+		<bpmn:sequenceFlow id="id6a3056d9-b010-48d5-aef6-bcec6ae7fe98" name="" sourceRef="idc5dc45a6-fb4b-407a-92a3-a3dc247531cb" targetRef="id279efd84-094b-43c5-8c18-c8766ec8a230"/>
+	</bpmn:process>
+	</bpmn:definitions>

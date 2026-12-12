@@ -1,0 +1,9 @@
+IT incident resolution
+
+The process starts when a client reports a problem. The service desk agent logs a ticket so that the incident can be handled.
+Then the agent detects the issue to identify its symptoms. After the symptoms have been observed, the agent verifies the issue in order to confirm that the problem really exists.
+If a known fix is available, the technician isolates the root cause and then applies the fix to resolve the issue.
+Otherwise, the agent escalates the ticket to get higher-level support.
+If senior staff are available, the ticket is forwarded to them.
+If no senior staff are available, the agent creates a problem record and links the record to existing knowledge so that it can be reused.
+Finally, the agent closes the ticket to end the incident lifecycle. The process ends.

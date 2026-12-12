@@ -1,0 +1,23 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Build output (the exe is published as a GitHub release instead)
+build/
+dist/
+*.spec
+
+# Local files that should never be published
+*.lnk
+settings.json
+ai_cache/
+*.log
+.env
+
+# Editor and system files
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

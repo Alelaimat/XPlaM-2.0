@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml>
+  <net id="imdf_net_1796924476.8358352" type="http://www.pnml.org/version-2009/grammar/pnmlcoremodel">
+    <name>
+      <text>imdf_net_1796924476.8358352</text>
+    </name>
+    <page id="n0">
+      <place id="source">
+        <name>
+          <text>source</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p_7">
+        <name>
+          <text>p_7</text>
+        </name>
+      </place>
+      <place id="sink">
+        <name>
+          <text>sink</text>
+        </name>
+      </place>
+      <place id="p_4">
+        <name>
+          <text>p_4</text>
+        </name>
+      </place>
+      <place id="p_5">
+        <name>
+          <text>p_5</text>
+        </name>
+      </place>
+      <place id="p_3">
+        <name>
+          <text>p_3</text>
+        </name>
+      </place>
+      <place id="p_6">
+        <name>
+          <text>p_6</text>
+        </name>
+      </place>
+      <place id="p_8">
+        <name>
+          <text>p_8</text>
+        </name>
+      </place>
+      <place id="p_9">
+        <name>
+          <text>p_9</text>
+        </name>
+      </place>
+      <transition id="cb5e751a-ae88-4907-a0e2-8c3f5b33fdf0">
+        <name>
+          <text>Log Ticket</text>
+        </name>
+      </transition>
+      <transition id="1fdf83cd-3d0f-4a4a-bd02-9a814b774dd4">
+        <name>
+          <text>Apply Fix</text>
+        </name>
+      </transition>
+      <transition id="fa311786-93f8-4d69-820a-4eb49db87ac5">
+        <name>
+          <text>Isolate Cause</text>
+        </name>
+      </transition>
+      <transition id="b56d9458-dff3-42d6-9286-aefa5ddf9ec9">
+        <name>
+          <text>Forward Ticket</text>
+        </name>
+      </transition>
+      <transition id="b9ac3ed7-a4cd-4b75-bc3d-c85b69a7b681">
+        <name>
+          <text>Detect Issue</text>
+        </name>
+      </transition>
+      <transition id="10b4aeab-175f-4b80-be9e-6a900344ab06">
+        <name>
+          <text>Verify Issue</text>
+        </name>
+      </transition>
+      <transition id="9b1a7ed5-9ce5-417a-8a99-0b0a173d45ce">
+        <name>
+          <text>Escalate Ticket</text>
+        </name>
+      </transition>
+      <transition id="66bdbb9d-3c82-4f45-97b6-f0e9893b3aff">
+        <name>
+          <text>Create Record</text>
+        </name>
+      </transition>
+      <transition id="fd8a417b-a143-4f7a-976e-bf25f072a276">
+        <name>
+          <text>Link Record</text>
+        </name>
+      </transition>
+      <transition id="244c26fd-dc14-49ed-85b1-5083097a9d3c">
+        <name>
+          <text>Close Ticket</text>
+        </name>
+      </transition>
+      <arc id="139679829221904" source="p_9" target="fd8a417b-a143-4f7a-976e-bf25f072a276"/>
+      <arc id="139679829547024" source="cb5e751a-ae88-4907-a0e2-8c3f5b33fdf0" target="p_3"/>
+      <arc id="139679829547664" source="p_3" target="b9ac3ed7-a4cd-4b75-bc3d-c85b69a7b681"/>
+      <arc id="139679829616272" source="fa311786-93f8-4d69-820a-4eb49db87ac5" target="p_7"/>
+      <arc id="139679829571728" source="9b1a7ed5-9ce5-417a-8a99-0b0a173d45ce" target="p_8"/>
+      <arc id="139679828116880" source="p_8" target="b56d9458-dff3-42d6-9286-aefa5ddf9ec9"/>
+      <arc id="139679829459984" source="244c26fd-dc14-49ed-85b1-5083097a9d3c" target="sink"/>
+      <arc id="139679829096480" source="p_4" target="10b4aeab-175f-4b80-be9e-6a900344ab06"/>
+      <arc id="139679829571488" source="p_5" target="9b1a7ed5-9ce5-417a-8a99-0b0a173d45ce"/>
+      <arc id="139679829076896" source="fd8a417b-a143-4f7a-976e-bf25f072a276" target="p_6"/>
+      <arc id="139679829661008" source="p_7" target="1fdf83cd-3d0f-4a4a-bd02-9a814b774dd4"/>
+      <arc id="139679829660496" source="1fdf83cd-3d0f-4a4a-bd02-9a814b774dd4" target="p_6"/>
+      <arc id="139679829077072" source="p_6" target="244c26fd-dc14-49ed-85b1-5083097a9d3c"/>
+      <arc id="139679829221712" source="66bdbb9d-3c82-4f45-97b6-f0e9893b3aff" target="p_9"/>
+      <arc id="139679829095264" source="b9ac3ed7-a4cd-4b75-bc3d-c85b69a7b681" target="p_4"/>
+      <arc id="139679828117104" source="b56d9458-dff3-42d6-9286-aefa5ddf9ec9" target="p_6"/>
+      <arc id="139679829058160" source="p_8" target="66bdbb9d-3c82-4f45-97b6-f0e9893b3aff"/>
+      <arc id="139679829047152" source="source" target="cb5e751a-ae88-4907-a0e2-8c3f5b33fdf0"/>
+      <arc id="139679830978160" source="10b4aeab-175f-4b80-be9e-6a900344ab06" target="p_5"/>
+      <arc id="139679829615728" source="p_5" target="fa311786-93f8-4d69-820a-4eb49db87ac5"/>
+    </page>
+    <finalmarkings>
+      <marking>
+        <place idref="sink">
+          <text>1</text>
+        </place>
+      </marking>
+    </finalmarkings>
+  </net>
+</pnml>

@@ -1,0 +1,368 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d12" for="edge" attr.name="support" attr.type="double"/>
+<key id="d11" for="edge" attr.name="share" attr.type="double"/>
+<key id="d10" for="edge" attr.name="gateway" attr.type="string"/>
+<key id="d9" for="edge" attr.name="label" attr.type="string"/>
+<key id="d8" for="node" attr.name="source" attr.type="string"/>
+<key id="d7" for="node" attr.name="label" attr.type="string"/>
+<key id="d6" for="node" attr.name="future_explanation" attr.type="string"/>
+<key id="d5" for="node" attr.name="condition_explanation" attr.type="string"/>
+<key id="d4" for="node" attr.name="goal_explanation" attr.type="string"/>
+<key id="d3" for="node" attr.name="explanation" attr.type="string"/>
+<key id="d2" for="node" attr.name="runs" attr.type="long"/>
+<key id="d1" for="node" attr.name="stage" attr.type="string"/>
+<key id="d0" for="node" attr.name="type" attr.type="string"/>
+<graph edgedefault="directed"><node id="Log Ticket">
+  <data key="d0">activity</data>
+  <data key="d1">initiation</data>
+  <data key="d2">1000</data>
+  <data key="d3">Log Ticket is done to register the incident so that it can be handled.</data>
+  <data key="d4">Log Ticket is done to register the incident so that it can be handled.</data>
+  <data key="d5">Log Ticket has no special preconditions; it starts the process.</data>
+  <data key="d6">Log Ticket is done because Detect Issue needs a logged ticket.</data>
+</node>
+<node id="goal: register the incident so that it can be handled">
+  <data key="d0">goal</data>
+  <data key="d7">register the incident so that it can be handled</data>
+</node>
+<node id="Detect Issue">
+  <data key="d0">activity</data>
+  <data key="d1">execution_core</data>
+  <data key="d2">1000</data>
+  <data key="d3">Detect Issue is done because a ticket has been logged for the request (this held in 100% of the 1000 times it ran).</data>
+  <data key="d4">Detect Issue is done to identify the symptoms of the problem.</data>
+  <data key="d5">Detect Issue is done because a ticket has been logged for the request (this held in 100% of the 1000 times it ran).</data>
+  <data key="d6">Detect Issue is done because Verify Issue needs observed symptoms.</data>
+</node>
+<node id="goal: identify the symptoms of the problem">
+  <data key="d0">goal</data>
+  <data key="d7">identify the symptoms of the problem</data>
+</node>
+<node id="condition: a ticket has been logged for the request">
+  <data key="d0">condition</data>
+  <data key="d7">a ticket has been logged for the request</data>
+  <data key="d8">config</data>
+</node>
+<node id="Verify Issue">
+  <data key="d0">activity</data>
+  <data key="d1">decision_point</data>
+  <data key="d2">1000</data>
+  <data key="d3">Verify Issue is done because the symptoms have been observed (this held in 100% of the 1000 times it ran). It matters for what comes next: either Escalate Ticket or Isolate Cause needs a confirmed issue.</data>
+  <data key="d4">Verify Issue is done to confirm that the problem really exists.</data>
+  <data key="d5">Verify Issue is done because the symptoms have been observed (this held in 100% of the 1000 times it ran).</data>
+  <data key="d6">Verify Issue is done because either Escalate Ticket or Isolate Cause needs a confirmed issue.</data>
+</node>
+<node id="goal: confirm that the problem really exists">
+  <data key="d0">goal</data>
+  <data key="d7">confirm that the problem really exists</data>
+</node>
+<node id="condition: the symptoms have been observed">
+  <data key="d0">condition</data>
+  <data key="d7">the symptoms have been observed</data>
+  <data key="d8">config</data>
+</node>
+<node id="Escalate Ticket">
+  <data key="d0">activity</data>
+  <data key="d1">decision_point</data>
+  <data key="d2">388</data>
+  <data key="d3">Escalate Ticket is done because the issue has been confirmed as real and no known fix is available (this held in 100% of the 388 times it ran). It matters for what comes next: either Forward Ticket or Create Record needs an escalated ticket.</data>
+  <data key="d4">Escalate Ticket is done to get higher-level support.</data>
+  <data key="d5">Escalate Ticket is done because the issue has been confirmed as real and no known fix is available (this held in 100% of the 388 times it ran).</data>
+  <data key="d6">Escalate Ticket is done because either Forward Ticket or Create Record needs an escalated ticket.</data>
+</node>
+<node id="goal: get higher-level support">
+  <data key="d0">goal</data>
+  <data key="d7">get higher-level support</data>
+</node>
+<node id="condition: the issue has been confirmed as real">
+  <data key="d0">condition</data>
+  <data key="d7">the issue has been confirmed as real</data>
+  <data key="d8">config</data>
+</node>
+<node id="condition: no known fix is available">
+  <data key="d0">condition</data>
+  <data key="d7">no known fix is available</data>
+  <data key="d8">config</data>
+</node>
+<node id="Isolate Cause">
+  <data key="d0">activity</data>
+  <data key="d1">execution_core</data>
+  <data key="d2">612</data>
+  <data key="d3">Isolate Cause is done because Apply Fix needs an identified root cause. It can start because the issue has been confirmed as real and a known fix exists for it (this held in 100% of the 612 times it ran).</data>
+  <data key="d4">Isolate Cause is done to find out what causes the problem.</data>
+  <data key="d5">Isolate Cause is done because the issue has been confirmed as real and a known fix exists for it (this held in 100% of the 612 times it ran).</data>
+  <data key="d6">Isolate Cause is done because Apply Fix needs an identified root cause.</data>
+</node>
+<node id="goal: find out what causes the problem">
+  <data key="d0">goal</data>
+  <data key="d7">find out what causes the problem</data>
+</node>
+<node id="condition: a known fix exists for it">
+  <data key="d0">condition</data>
+  <data key="d7">a known fix exists for it</data>
+  <data key="d8">config</data>
+</node>
+<node id="Apply Fix">
+  <data key="d0">activity</data>
+  <data key="d1">execution_core</data>
+  <data key="d2">612</data>
+  <data key="d3">Apply Fix is done because the root cause has been identified and a known fix exists for it (this held in 97% of the 612 times it ran).</data>
+  <data key="d4">Apply Fix is done to resolve the issue.</data>
+  <data key="d5">Apply Fix is done because the root cause has been identified and a known fix exists for it (this held in 97% of the 612 times it ran).</data>
+  <data key="d6">Apply Fix is done because Close Ticket needs a resolved, delegated or documented issue.</data>
+</node>
+<node id="goal: resolve the issue">
+  <data key="d0">goal</data>
+  <data key="d7">resolve the issue</data>
+</node>
+<node id="condition: the root cause has been identified">
+  <data key="d0">condition</data>
+  <data key="d7">the root cause has been identified</data>
+  <data key="d8">config</data>
+</node>
+<node id="Forward Ticket">
+  <data key="d0">activity</data>
+  <data key="d1">execution_core</data>
+  <data key="d2">203</data>
+  <data key="d3">Forward Ticket is done because the ticket has been escalated and senior staff are available to take it (this held in 100% of the 203 times it ran).</data>
+  <data key="d4">Forward Ticket is done to hand the problem to someone who can solve it.</data>
+  <data key="d5">Forward Ticket is done because the ticket has been escalated and senior staff are available to take it (this held in 100% of the 203 times it ran).</data>
+  <data key="d6">Forward Ticket is done because Close Ticket needs a resolved, delegated or documented issue.</data>
+</node>
+<node id="goal: hand the problem to someone who can solve it">
+  <data key="d0">goal</data>
+  <data key="d7">hand the problem to someone who can solve it</data>
+</node>
+<node id="condition: the ticket has been escalated">
+  <data key="d0">condition</data>
+  <data key="d7">the ticket has been escalated</data>
+  <data key="d8">config</data>
+</node>
+<node id="condition: senior staff are available to take it">
+  <data key="d0">condition</data>
+  <data key="d7">senior staff are available to take it</data>
+  <data key="d8">config</data>
+</node>
+<node id="Create Record">
+  <data key="d0">activity</data>
+  <data key="d1">execution_core</data>
+  <data key="d2">185</data>
+  <data key="d3">Create Record is done because the ticket has been escalated and no senior staff are available (this held in 100% of the 185 times it ran).</data>
+  <data key="d4">Create Record is done to document a problem nobody can solve right now.</data>
+  <data key="d5">Create Record is done because the ticket has been escalated and no senior staff are available (this held in 100% of the 185 times it ran).</data>
+  <data key="d6">Create Record is done because Link Record needs a problem record.</data>
+</node>
+<node id="goal: document a problem nobody can solve right now">
+  <data key="d0">goal</data>
+  <data key="d7">document a problem nobody can solve right now</data>
+</node>
+<node id="condition: no senior staff are available">
+  <data key="d0">condition</data>
+  <data key="d7">no senior staff are available</data>
+  <data key="d8">config</data>
+</node>
+<node id="Link Record">
+  <data key="d0">activity</data>
+  <data key="d1">execution_core</data>
+  <data key="d2">185</data>
+  <data key="d3">Link Record is done because a problem record has been created (this held in 100% of the 185 times it ran).</data>
+  <data key="d4">Link Record is done to connect the new problem to existing knowledge so it can be reused.</data>
+  <data key="d5">Link Record is done because a problem record has been created (this held in 100% of the 185 times it ran).</data>
+  <data key="d6">Link Record is done because Close Ticket needs a resolved, delegated or documented issue.</data>
+</node>
+<node id="goal: connect the new problem to existing knowledge so it can be reused">
+  <data key="d0">goal</data>
+  <data key="d7">connect the new problem to existing knowledge so it can be reused</data>
+</node>
+<node id="condition: a problem record has been created">
+  <data key="d0">condition</data>
+  <data key="d7">a problem record has been created</data>
+  <data key="d8">config</data>
+</node>
+<node id="Close Ticket">
+  <data key="d0">activity</data>
+  <data key="d1">closure</data>
+  <data key="d2">1000</data>
+  <data key="d3">Close Ticket is done because the issue has been resolved, delegated or documented (this held in 100% of the 1000 times it ran). Its purpose is to end the incident lifecycle.</data>
+  <data key="d4">Close Ticket is done to end the incident lifecycle.</data>
+  <data key="d5">Close Ticket is done because the issue has been resolved, delegated or documented (this held in 100% of the 1000 times it ran).</data>
+  <data key="d6">Close Ticket is the last step; the process ends here.</data>
+</node>
+<node id="goal: end the incident lifecycle">
+  <data key="d0">goal</data>
+  <data key="d7">end the incident lifecycle</data>
+</node>
+<node id="condition: the issue has been resolved, delegated or documented">
+  <data key="d0">condition</data>
+  <data key="d7">the issue has been resolved, delegated or documented</data>
+  <data key="d8">config</data>
+</node>
+<edge source="Log Ticket" target="goal: register the incident so that it can be handled">
+  <data key="d9">serves</data>
+</edge>
+<edge source="Log Ticket" target="Detect Issue">
+  <data key="d9">next</data>
+  <data key="d10">seq</data>
+  <data key="d11">1.0</data>
+</edge>
+<edge source="Log Ticket" target="condition: a ticket has been logged for the request">
+  <data key="d9">provides</data>
+</edge>
+<edge source="Detect Issue" target="goal: identify the symptoms of the problem">
+  <data key="d9">serves</data>
+</edge>
+<edge source="Detect Issue" target="Verify Issue">
+  <data key="d9">next</data>
+  <data key="d10">seq</data>
+  <data key="d11">1.0</data>
+</edge>
+<edge source="Detect Issue" target="condition: the symptoms have been observed">
+  <data key="d9">provides</data>
+</edge>
+<edge source="condition: a ticket has been logged for the request" target="Detect Issue">
+  <data key="d9">enables</data>
+  <data key="d12">1.0</data>
+</edge>
+<edge source="Verify Issue" target="goal: confirm that the problem really exists">
+  <data key="d9">serves</data>
+</edge>
+<edge source="Verify Issue" target="Escalate Ticket">
+  <data key="d9">next</data>
+  <data key="d10">xor</data>
+  <data key="d11">0.388</data>
+</edge>
+<edge source="Verify Issue" target="condition: the issue has been confirmed as real">
+  <data key="d9">provides</data>
+</edge>
+<edge source="Verify Issue" target="Isolate Cause">
+  <data key="d9">next</data>
+  <data key="d10">xor</data>
+  <data key="d11">0.594</data>
+</edge>
+<edge source="condition: the symptoms have been observed" target="Verify Issue">
+  <data key="d9">enables</data>
+  <data key="d12">1.0</data>
+</edge>
+<edge source="Escalate Ticket" target="goal: get higher-level support">
+  <data key="d9">serves</data>
+</edge>
+<edge source="Escalate Ticket" target="Forward Ticket">
+  <data key="d9">next</data>
+  <data key="d10">xor</data>
+  <data key="d11">0.5231958762886598</data>
+</edge>
+<edge source="Escalate Ticket" target="condition: the ticket has been escalated">
+  <data key="d9">provides</data>
+</edge>
+<edge source="Escalate Ticket" target="Create Record">
+  <data key="d9">next</data>
+  <data key="d10">xor</data>
+  <data key="d11">0.47680412371134023</data>
+</edge>
+<edge source="condition: the issue has been confirmed as real" target="Escalate Ticket">
+  <data key="d9">enables</data>
+  <data key="d12">1.0</data>
+</edge>
+<edge source="condition: the issue has been confirmed as real" target="Isolate Cause">
+  <data key="d9">enables</data>
+  <data key="d12">1.0</data>
+</edge>
+<edge source="condition: no known fix is available" target="Escalate Ticket">
+  <data key="d9">enables</data>
+  <data key="d12">1.0</data>
+</edge>
+<edge source="Isolate Cause" target="goal: find out what causes the problem">
+  <data key="d9">serves</data>
+</edge>
+<edge source="Isolate Cause" target="Apply Fix">
+  <data key="d9">next</data>
+  <data key="d10">seq</data>
+  <data key="d11">0.9705882352941176</data>
+</edge>
+<edge source="Isolate Cause" target="condition: the root cause has been identified">
+  <data key="d9">provides</data>
+</edge>
+<edge source="condition: a known fix exists for it" target="Isolate Cause">
+  <data key="d9">enables</data>
+  <data key="d12">1.0</data>
+</edge>
+<edge source="condition: a known fix exists for it" target="Apply Fix">
+  <data key="d9">enables</data>
+  <data key="d12">1.0</data>
+</edge>
+<edge source="Apply Fix" target="goal: resolve the issue">
+  <data key="d9">serves</data>
+</edge>
+<edge source="Apply Fix" target="Close Ticket">
+  <data key="d9">next</data>
+  <data key="d10">seq</data>
+  <data key="d11">0.9705882352941176</data>
+</edge>
+<edge source="Apply Fix" target="condition: the issue has been resolved, delegated or documented">
+  <data key="d9">provides</data>
+</edge>
+<edge source="condition: the root cause has been identified" target="Apply Fix">
+  <data key="d9">enables</data>
+  <data key="d12">0.9705882352941176</data>
+</edge>
+<edge source="Forward Ticket" target="goal: hand the problem to someone who can solve it">
+  <data key="d9">serves</data>
+</edge>
+<edge source="Forward Ticket" target="Close Ticket">
+  <data key="d9">next</data>
+  <data key="d10">seq</data>
+  <data key="d11">1.0</data>
+</edge>
+<edge source="Forward Ticket" target="condition: the issue has been resolved, delegated or documented">
+  <data key="d9">provides</data>
+</edge>
+<edge source="condition: the ticket has been escalated" target="Forward Ticket">
+  <data key="d9">enables</data>
+  <data key="d12">1.0</data>
+</edge>
+<edge source="condition: the ticket has been escalated" target="Create Record">
+  <data key="d9">enables</data>
+  <data key="d12">1.0</data>
+</edge>
+<edge source="condition: senior staff are available to take it" target="Forward Ticket">
+  <data key="d9">enables</data>
+  <data key="d12">1.0</data>
+</edge>
+<edge source="Create Record" target="goal: document a problem nobody can solve right now">
+  <data key="d9">serves</data>
+</edge>
+<edge source="Create Record" target="Link Record">
+  <data key="d9">next</data>
+  <data key="d10">seq</data>
+  <data key="d11">1.0</data>
+</edge>
+<edge source="Create Record" target="condition: a problem record has been created">
+  <data key="d9">provides</data>
+</edge>
+<edge source="condition: no senior staff are available" target="Create Record">
+  <data key="d9">enables</data>
+  <data key="d12">1.0</data>
+</edge>
+<edge source="Link Record" target="goal: connect the new problem to existing knowledge so it can be reused">
+  <data key="d9">serves</data>
+</edge>
+<edge source="Link Record" target="Close Ticket">
+  <data key="d9">next</data>
+  <data key="d10">seq</data>
+  <data key="d11">1.0</data>
+</edge>
+<edge source="Link Record" target="condition: the issue has been resolved, delegated or documented">
+  <data key="d9">provides</data>
+</edge>
+<edge source="condition: a problem record has been created" target="Link Record">
+  <data key="d9">enables</data>
+  <data key="d12">1.0</data>
+</edge>
+<edge source="Close Ticket" target="goal: end the incident lifecycle">
+  <data key="d9">serves</data>
+</edge>
+<edge source="condition: the issue has been resolved, delegated or documented" target="Close Ticket">
+  <data key="d9">enables</data>
+  <data key="d12">1.0</data>
+</edge>
+</graph></graphml>

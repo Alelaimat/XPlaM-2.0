@@ -1,0 +1,10 @@
+Loan application
+
+A customer submits a loan application online. Once the application has been received, the clerk checks the application for completeness.
+If the application is incomplete, the clerk requests the missing documents from the customer.
+Otherwise, the credit analyst assesses the credit risk in order to decide whether the loan can be granted.
+At the same time, the clerk verifies the identity of the customer.
+After both checks are done, the manager makes a decision.
+If the loan is approved, the bank prepares the contract and sends it to the customer for signature.
+If the loan is rejected, the clerk informs the customer about the rejection.
+The process then ends.

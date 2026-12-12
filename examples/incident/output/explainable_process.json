@@ -1,0 +1,1146 @@
+{
+  "title": "IT incident resolution \u2014 explained",
+  "model_source": "Process model from incident_model.bpmn (BPMN)",
+  "decisions": {
+    "id8b35aa99-1f7e-4c62-9a07-76c1a24e627b": {
+      "after": [
+        "Verify Issue"
+      ],
+      "branches": [
+        {
+          "flow": "idc686bfc3-dc7b-40ee-b1b5-63080bfa911c",
+          "to": [
+            "Escalate Ticket"
+          ],
+          "condition": "no known fix is available",
+          "pct": 39
+        },
+        {
+          "flow": "id7e196f93-d0ea-4806-ae0c-4b7625121a29",
+          "to": [
+            "Isolate Cause"
+          ],
+          "condition": "a known fix exists for it",
+          "pct": 61
+        }
+      ],
+      "kind": "xor",
+      "text": "After Verify Issue, the process takes one of these paths: Escalate Ticket when no known fix is available (39% of cases); Isolate Cause when a known fix exists for it (61% of cases)."
+    },
+    "id279efd84-094b-43c5-8c18-c8766ec8a230": {
+      "after": [
+        "Escalate Ticket"
+      ],
+      "branches": [
+        {
+          "flow": "idff703c02-fe39-4409-b9ac-f2f94328622f",
+          "to": [
+            "Forward Ticket"
+          ],
+          "condition": "senior staff are available to take it",
+          "pct": 52
+        },
+        {
+          "flow": "id2c8f4114-5c20-442f-beae-0978e4b5c017",
+          "to": [
+            "Create Record"
+          ],
+          "condition": "no senior staff are available",
+          "pct": 48
+        }
+      ],
+      "kind": "xor",
+      "text": "After Escalate Ticket, the process takes one of these paths: Forward Ticket when senior staff are available to take it (52% of cases); Create Record when no senior staff are available (48% of cases)."
+    }
+  },
+  "start": [
+    "Log Ticket"
+  ],
+  "end": [
+    "Close Ticket"
+  ],
+  "activities": [
+    {
+      "activity": "Log Ticket",
+      "stage": "initiation",
+      "strategies": [
+        "goal"
+      ],
+      "explanation": "Log Ticket is done to register the incident so that it can be handled.",
+      "all_explanations": {
+        "goal": "Log Ticket is done to register the incident so that it can be handled.",
+        "condition": "Log Ticket has no special preconditions; it starts the process.",
+        "future": "Log Ticket is done because Detect Issue needs a logged ticket."
+      },
+      "goals": [
+        "register the incident so that it can be handled"
+      ],
+      "effects": [
+        "the ticket status becomes logged"
+      ],
+      "conditions": [],
+      "runs": 1000,
+      "next": [
+        {
+          "activity": "Detect Issue",
+          "choice": false,
+          "parallel": false,
+          "provides": [
+            "a ticket has been logged for the request"
+          ]
+        }
+      ]
+    },
+    {
+      "activity": "Detect Issue",
+      "stage": "execution_core",
+      "strategies": [
+        "condition"
+      ],
+      "explanation": "Detect Issue is done because a ticket has been logged for the request (this held in 100% of the 1000 times it ran).",
+      "all_explanations": {
+        "goal": "Detect Issue is done to identify the symptoms of the problem.",
+        "condition": "Detect Issue is done because a ticket has been logged for the request (this held in 100% of the 1000 times it ran).",
+        "future": "Detect Issue is done because Verify Issue needs observed symptoms."
+      },
+      "goals": [
+        "identify the symptoms of the problem"
+      ],
+      "effects": [
+        "the symptoms becomes observed"
+      ],
+      "conditions": [
+        {
+          "id": "ticket_logged",
+          "text": "a ticket has been logged for the request",
+          "source": "config",
+          "support": 1.0
+        }
+      ],
+      "runs": 1000,
+      "next": [
+        {
+          "activity": "Verify Issue",
+          "choice": false,
+          "parallel": false,
+          "provides": [
+            "the symptoms have been observed"
+          ]
+        }
+      ]
+    },
+    {
+      "activity": "Verify Issue",
+      "stage": "decision_point",
+      "strategies": [
+        "condition",
+        "future"
+      ],
+      "explanation": "Verify Issue is done because the symptoms have been observed (this held in 100% of the 1000 times it ran). It matters for what comes next: either Escalate Ticket or Isolate Cause needs a confirmed issue.",
+      "all_explanations": {
+        "goal": "Verify Issue is done to confirm that the problem really exists.",
+        "condition": "Verify Issue is done because the symptoms have been observed (this held in 100% of the 1000 times it ran).",
+        "future": "Verify Issue is done because either Escalate Ticket or Isolate Cause needs a confirmed issue."
+      },
+      "goals": [
+        "confirm that the problem really exists"
+      ],
+      "effects": [
+        "the issue verified becomes True",
+        "known fix becomes true"
+      ],
+      "conditions": [
+        {
+          "id": "symptoms_observed",
+          "text": "the symptoms have been observed",
+          "source": "config",
+          "support": 1.0
+        }
+      ],
+      "runs": 1000,
+      "next": [
+        {
+          "activity": "Escalate Ticket",
+          "choice": true,
+          "parallel": false,
+          "provides": [
+            "the issue has been confirmed as real"
+          ]
+        },
+        {
+          "activity": "Isolate Cause",
+          "choice": true,
+          "parallel": false,
+          "provides": [
+            "the issue has been confirmed as real"
+          ]
+        }
+      ]
+    },
+    {
+      "activity": "Escalate Ticket",
+      "stage": "decision_point",
+      "strategies": [
+        "condition",
+        "future"
+      ],
+      "explanation": "Escalate Ticket is done because the issue has been confirmed as real and no known fix is available (this held in 100% of the 388 times it ran). It matters for what comes next: either Forward Ticket or Create Record needs an escalated ticket.",
+      "all_explanations": {
+        "goal": "Escalate Ticket is done to get higher-level support.",
+        "condition": "Escalate Ticket is done because the issue has been confirmed as real and no known fix is available (this held in 100% of the 388 times it ran).",
+        "future": "Escalate Ticket is done because either Forward Ticket or Create Record needs an escalated ticket."
+      },
+      "goals": [
+        "get higher-level support"
+      ],
+      "effects": [
+        "the escalated becomes True",
+        "staff available becomes true"
+      ],
+      "conditions": [
+        {
+          "id": "issue_verified",
+          "text": "the issue has been confirmed as real",
+          "source": "config",
+          "support": 1.0
+        },
+        {
+          "id": "no_known_fix",
+          "text": "no known fix is available",
+          "source": "config",
+          "support": 1.0
+        }
+      ],
+      "runs": 388,
+      "next": [
+        {
+          "activity": "Forward Ticket",
+          "choice": true,
+          "parallel": false,
+          "provides": [
+            "the ticket has been escalated"
+          ]
+        },
+        {
+          "activity": "Create Record",
+          "choice": true,
+          "parallel": false,
+          "provides": [
+            "the ticket has been escalated"
+          ]
+        }
+      ]
+    },
+    {
+      "activity": "Isolate Cause",
+      "stage": "execution_core",
+      "strategies": [
+        "future",
+        "condition"
+      ],
+      "explanation": "Isolate Cause is done because Apply Fix needs an identified root cause. It can start because the issue has been confirmed as real and a known fix exists for it (this held in 100% of the 612 times it ran).",
+      "all_explanations": {
+        "goal": "Isolate Cause is done to find out what causes the problem.",
+        "condition": "Isolate Cause is done because the issue has been confirmed as real and a known fix exists for it (this held in 100% of the 612 times it ran).",
+        "future": "Isolate Cause is done because Apply Fix needs an identified root cause."
+      },
+      "goals": [
+        "find out what causes the problem"
+      ],
+      "effects": [
+        "the root cause becomes identified"
+      ],
+      "conditions": [
+        {
+          "id": "issue_verified",
+          "text": "the issue has been confirmed as real",
+          "source": "config",
+          "support": 1.0
+        },
+        {
+          "id": "known_fix",
+          "text": "a known fix exists for it",
+          "source": "config",
+          "support": 1.0
+        }
+      ],
+      "runs": 612,
+      "next": [
+        {
+          "activity": "Apply Fix",
+          "choice": false,
+          "parallel": false,
+          "provides": [
+            "the root cause has been identified"
+          ]
+        }
+      ]
+    },
+    {
+      "activity": "Apply Fix",
+      "stage": "execution_core",
+      "strategies": [
+        "condition"
+      ],
+      "explanation": "Apply Fix is done because the root cause has been identified and a known fix exists for it (this held in 97% of the 612 times it ran).",
+      "all_explanations": {
+        "goal": "Apply Fix is done to resolve the issue.",
+        "condition": "Apply Fix is done because the root cause has been identified and a known fix exists for it (this held in 97% of the 612 times it ran).",
+        "future": "Apply Fix is done because Close Ticket needs a resolved, delegated or documented issue."
+      },
+      "goals": [
+        "resolve the issue"
+      ],
+      "effects": [
+        "the ticket status becomes resolved"
+      ],
+      "conditions": [
+        {
+          "id": "root_cause_identified",
+          "text": "the root cause has been identified",
+          "source": "config",
+          "support": 0.971
+        },
+        {
+          "id": "known_fix",
+          "text": "a known fix exists for it",
+          "source": "config",
+          "support": 1.0
+        }
+      ],
+      "runs": 612,
+      "next": [
+        {
+          "activity": "Close Ticket",
+          "choice": false,
+          "parallel": false,
+          "provides": [
+            "the issue has been resolved, delegated or documented"
+          ]
+        }
+      ]
+    },
+    {
+      "activity": "Forward Ticket",
+      "stage": "execution_core",
+      "strategies": [
+        "condition"
+      ],
+      "explanation": "Forward Ticket is done because the ticket has been escalated and senior staff are available to take it (this held in 100% of the 203 times it ran).",
+      "all_explanations": {
+        "goal": "Forward Ticket is done to hand the problem to someone who can solve it.",
+        "condition": "Forward Ticket is done because the ticket has been escalated and senior staff are available to take it (this held in 100% of the 203 times it ran).",
+        "future": "Forward Ticket is done because Close Ticket needs a resolved, delegated or documented issue."
+      },
+      "goals": [
+        "hand the problem to someone who can solve it"
+      ],
+      "effects": [
+        "the ticket status becomes delegated"
+      ],
+      "conditions": [
+        {
+          "id": "escalated",
+          "text": "the ticket has been escalated",
+          "source": "config",
+          "support": 1.0
+        },
+        {
+          "id": "staff_available",
+          "text": "senior staff are available to take it",
+          "source": "config",
+          "support": 1.0
+        }
+      ],
+      "runs": 203,
+      "next": [
+        {
+          "activity": "Close Ticket",
+          "choice": false,
+          "parallel": false,
+          "provides": [
+            "the issue has been resolved, delegated or documented"
+          ]
+        }
+      ]
+    },
+    {
+      "activity": "Create Record",
+      "stage": "execution_core",
+      "strategies": [
+        "condition"
+      ],
+      "explanation": "Create Record is done because the ticket has been escalated and no senior staff are available (this held in 100% of the 185 times it ran).",
+      "all_explanations": {
+        "goal": "Create Record is done to document a problem nobody can solve right now.",
+        "condition": "Create Record is done because the ticket has been escalated and no senior staff are available (this held in 100% of the 185 times it ran).",
+        "future": "Create Record is done because Link Record needs a problem record."
+      },
+      "goals": [
+        "document a problem nobody can solve right now"
+      ],
+      "effects": [
+        "the problem record becomes created"
+      ],
+      "conditions": [
+        {
+          "id": "escalated",
+          "text": "the ticket has been escalated",
+          "source": "config",
+          "support": 1.0
+        },
+        {
+          "id": "no_staff",
+          "text": "no senior staff are available",
+          "source": "config",
+          "support": 1.0
+        }
+      ],
+      "runs": 185,
+      "next": [
+        {
+          "activity": "Link Record",
+          "choice": false,
+          "parallel": false,
+          "provides": [
+            "a problem record has been created"
+          ]
+        }
+      ]
+    },
+    {
+      "activity": "Link Record",
+      "stage": "execution_core",
+      "strategies": [
+        "condition"
+      ],
+      "explanation": "Link Record is done because a problem record has been created (this held in 100% of the 185 times it ran).",
+      "all_explanations": {
+        "goal": "Link Record is done to connect the new problem to existing knowledge so it can be reused.",
+        "condition": "Link Record is done because a problem record has been created (this held in 100% of the 185 times it ran).",
+        "future": "Link Record is done because Close Ticket needs a resolved, delegated or documented issue."
+      },
+      "goals": [
+        "connect the new problem to existing knowledge so it can be reused"
+      ],
+      "effects": [
+        "the ticket status becomes documented",
+        "the problem record becomes linked"
+      ],
+      "conditions": [
+        {
+          "id": "record_created",
+          "text": "a problem record has been created",
+          "source": "config",
+          "support": 1.0
+        }
+      ],
+      "runs": 185,
+      "next": [
+        {
+          "activity": "Close Ticket",
+          "choice": false,
+          "parallel": false,
+          "provides": [
+            "the issue has been resolved, delegated or documented"
+          ]
+        }
+      ]
+    },
+    {
+      "activity": "Close Ticket",
+      "stage": "closure",
+      "strategies": [
+        "condition",
+        "goal"
+      ],
+      "explanation": "Close Ticket is done because the issue has been resolved, delegated or documented (this held in 100% of the 1000 times it ran). Its purpose is to end the incident lifecycle.",
+      "all_explanations": {
+        "goal": "Close Ticket is done to end the incident lifecycle.",
+        "condition": "Close Ticket is done because the issue has been resolved, delegated or documented (this held in 100% of the 1000 times it ran).",
+        "future": "Close Ticket is the last step; the process ends here."
+      },
+      "goals": [
+        "end the incident lifecycle"
+      ],
+      "effects": [
+        "the ticket status becomes closed"
+      ],
+      "conditions": [
+        {
+          "id": "ticket_handled",
+          "text": "the issue has been resolved, delegated or documented",
+          "source": "config",
+          "support": 1.0
+        }
+      ],
+      "runs": 1000,
+      "next": []
+    }
+  ],
+  "graph": {
+    "directed": true,
+    "multigraph": false,
+    "graph": {},
+    "nodes": [
+      {
+        "type": "activity",
+        "stage": "initiation",
+        "runs": 1000,
+        "explanation": "Log Ticket is done to register the incident so that it can be handled.",
+        "goal_explanation": "Log Ticket is done to register the incident so that it can be handled.",
+        "condition_explanation": "Log Ticket has no special preconditions; it starts the process.",
+        "future_explanation": "Log Ticket is done because Detect Issue needs a logged ticket.",
+        "id": "Log Ticket"
+      },
+      {
+        "type": "goal",
+        "label": "register the incident so that it can be handled",
+        "id": "goal: register the incident so that it can be handled"
+      },
+      {
+        "type": "activity",
+        "stage": "execution_core",
+        "runs": 1000,
+        "explanation": "Detect Issue is done because a ticket has been logged for the request (this held in 100% of the 1000 times it ran).",
+        "goal_explanation": "Detect Issue is done to identify the symptoms of the problem.",
+        "condition_explanation": "Detect Issue is done because a ticket has been logged for the request (this held in 100% of the 1000 times it ran).",
+        "future_explanation": "Detect Issue is done because Verify Issue needs observed symptoms.",
+        "id": "Detect Issue"
+      },
+      {
+        "type": "goal",
+        "label": "identify the symptoms of the problem",
+        "id": "goal: identify the symptoms of the problem"
+      },
+      {
+        "type": "condition",
+        "label": "a ticket has been logged for the request",
+        "source": "config",
+        "id": "condition: a ticket has been logged for the request"
+      },
+      {
+        "type": "activity",
+        "stage": "decision_point",
+        "runs": 1000,
+        "explanation": "Verify Issue is done because the symptoms have been observed (this held in 100% of the 1000 times it ran). It matters for what comes next: either Escalate Ticket or Isolate Cause needs a confirmed issue.",
+        "goal_explanation": "Verify Issue is done to confirm that the problem really exists.",
+        "condition_explanation": "Verify Issue is done because the symptoms have been observed (this held in 100% of the 1000 times it ran).",
+        "future_explanation": "Verify Issue is done because either Escalate Ticket or Isolate Cause needs a confirmed issue.",
+        "id": "Verify Issue"
+      },
+      {
+        "type": "goal",
+        "label": "confirm that the problem really exists",
+        "id": "goal: confirm that the problem really exists"
+      },
+      {
+        "type": "condition",
+        "label": "the symptoms have been observed",
+        "source": "config",
+        "id": "condition: the symptoms have been observed"
+      },
+      {
+        "type": "activity",
+        "stage": "decision_point",
+        "runs": 388,
+        "explanation": "Escalate Ticket is done because the issue has been confirmed as real and no known fix is available (this held in 100% of the 388 times it ran). It matters for what comes next: either Forward Ticket or Create Record needs an escalated ticket.",
+        "goal_explanation": "Escalate Ticket is done to get higher-level support.",
+        "condition_explanation": "Escalate Ticket is done because the issue has been confirmed as real and no known fix is available (this held in 100% of the 388 times it ran).",
+        "future_explanation": "Escalate Ticket is done because either Forward Ticket or Create Record needs an escalated ticket.",
+        "id": "Escalate Ticket"
+      },
+      {
+        "type": "goal",
+        "label": "get higher-level support",
+        "id": "goal: get higher-level support"
+      },
+      {
+        "type": "condition",
+        "label": "the issue has been confirmed as real",
+        "source": "config",
+        "id": "condition: the issue has been confirmed as real"
+      },
+      {
+        "type": "condition",
+        "label": "no known fix is available",
+        "source": "config",
+        "id": "condition: no known fix is available"
+      },
+      {
+        "type": "activity",
+        "stage": "execution_core",
+        "runs": 612,
+        "explanation": "Isolate Cause is done because Apply Fix needs an identified root cause. It can start because the issue has been confirmed as real and a known fix exists for it (this held in 100% of the 612 times it ran).",
+        "goal_explanation": "Isolate Cause is done to find out what causes the problem.",
+        "condition_explanation": "Isolate Cause is done because the issue has been confirmed as real and a known fix exists for it (this held in 100% of the 612 times it ran).",
+        "future_explanation": "Isolate Cause is done because Apply Fix needs an identified root cause.",
+        "id": "Isolate Cause"
+      },
+      {
+        "type": "goal",
+        "label": "find out what causes the problem",
+        "id": "goal: find out what causes the problem"
+      },
+      {
+        "type": "condition",
+        "label": "a known fix exists for it",
+        "source": "config",
+        "id": "condition: a known fix exists for it"
+      },
+      {
+        "type": "activity",
+        "stage": "execution_core",
+        "runs": 612,
+        "explanation": "Apply Fix is done because the root cause has been identified and a known fix exists for it (this held in 97% of the 612 times it ran).",
+        "goal_explanation": "Apply Fix is done to resolve the issue.",
+        "condition_explanation": "Apply Fix is done because the root cause has been identified and a known fix exists for it (this held in 97% of the 612 times it ran).",
+        "future_explanation": "Apply Fix is done because Close Ticket needs a resolved, delegated or documented issue.",
+        "id": "Apply Fix"
+      },
+      {
+        "type": "goal",
+        "label": "resolve the issue",
+        "id": "goal: resolve the issue"
+      },
+      {
+        "type": "condition",
+        "label": "the root cause has been identified",
+        "source": "config",
+        "id": "condition: the root cause has been identified"
+      },
+      {
+        "type": "activity",
+        "stage": "execution_core",
+        "runs": 203,
+        "explanation": "Forward Ticket is done because the ticket has been escalated and senior staff are available to take it (this held in 100% of the 203 times it ran).",
+        "goal_explanation": "Forward Ticket is done to hand the problem to someone who can solve it.",
+        "condition_explanation": "Forward Ticket is done because the ticket has been escalated and senior staff are available to take it (this held in 100% of the 203 times it ran).",
+        "future_explanation": "Forward Ticket is done because Close Ticket needs a resolved, delegated or documented issue.",
+        "id": "Forward Ticket"
+      },
+      {
+        "type": "goal",
+        "label": "hand the problem to someone who can solve it",
+        "id": "goal: hand the problem to someone who can solve it"
+      },
+      {
+        "type": "condition",
+        "label": "the ticket has been escalated",
+        "source": "config",
+        "id": "condition: the ticket has been escalated"
+      },
+      {
+        "type": "condition",
+        "label": "senior staff are available to take it",
+        "source": "config",
+        "id": "condition: senior staff are available to take it"
+      },
+      {
+        "type": "activity",
+        "stage": "execution_core",
+        "runs": 185,
+        "explanation": "Create Record is done because the ticket has been escalated and no senior staff are available (this held in 100% of the 185 times it ran).",
+        "goal_explanation": "Create Record is done to document a problem nobody can solve right now.",
+        "condition_explanation": "Create Record is done because the ticket has been escalated and no senior staff are available (this held in 100% of the 185 times it ran).",
+        "future_explanation": "Create Record is done because Link Record needs a problem record.",
+        "id": "Create Record"
+      },
+      {
+        "type": "goal",
+        "label": "document a problem nobody can solve right now",
+        "id": "goal: document a problem nobody can solve right now"
+      },
+      {
+        "type": "condition",
+        "label": "no senior staff are available",
+        "source": "config",
+        "id": "condition: no senior staff are available"
+      },
+      {
+        "type": "activity",
+        "stage": "execution_core",
+        "runs": 185,
+        "explanation": "Link Record is done because a problem record has been created (this held in 100% of the 185 times it ran).",
+        "goal_explanation": "Link Record is done to connect the new problem to existing knowledge so it can be reused.",
+        "condition_explanation": "Link Record is done because a problem record has been created (this held in 100% of the 185 times it ran).",
+        "future_explanation": "Link Record is done because Close Ticket needs a resolved, delegated or documented issue.",
+        "id": "Link Record"
+      },
+      {
+        "type": "goal",
+        "label": "connect the new problem to existing knowledge so it can be reused",
+        "id": "goal: connect the new problem to existing knowledge so it can be reused"
+      },
+      {
+        "type": "condition",
+        "label": "a problem record has been created",
+        "source": "config",
+        "id": "condition: a problem record has been created"
+      },
+      {
+        "type": "activity",
+        "stage": "closure",
+        "runs": 1000,
+        "explanation": "Close Ticket is done because the issue has been resolved, delegated or documented (this held in 100% of the 1000 times it ran). Its purpose is to end the incident lifecycle.",
+        "goal_explanation": "Close Ticket is done to end the incident lifecycle.",
+        "condition_explanation": "Close Ticket is done because the issue has been resolved, delegated or documented (this held in 100% of the 1000 times it ran).",
+        "future_explanation": "Close Ticket is the last step; the process ends here.",
+        "id": "Close Ticket"
+      },
+      {
+        "type": "goal",
+        "label": "end the incident lifecycle",
+        "id": "goal: end the incident lifecycle"
+      },
+      {
+        "type": "condition",
+        "label": "the issue has been resolved, delegated or documented",
+        "source": "config",
+        "id": "condition: the issue has been resolved, delegated or documented"
+      }
+    ],
+    "edges": [
+      {
+        "label": "serves",
+        "source": "Log Ticket",
+        "target": "goal: register the incident so that it can be handled"
+      },
+      {
+        "label": "next",
+        "gateway": "seq",
+        "share": 1.0,
+        "source": "Log Ticket",
+        "target": "Detect Issue"
+      },
+      {
+        "label": "provides",
+        "source": "Log Ticket",
+        "target": "condition: a ticket has been logged for the request"
+      },
+      {
+        "label": "serves",
+        "source": "Detect Issue",
+        "target": "goal: identify the symptoms of the problem"
+      },
+      {
+        "label": "next",
+        "gateway": "seq",
+        "share": 1.0,
+        "source": "Detect Issue",
+        "target": "Verify Issue"
+      },
+      {
+        "label": "provides",
+        "source": "Detect Issue",
+        "target": "condition: the symptoms have been observed"
+      },
+      {
+        "label": "enables",
+        "support": 1.0,
+        "source": "condition: a ticket has been logged for the request",
+        "target": "Detect Issue"
+      },
+      {
+        "label": "serves",
+        "source": "Verify Issue",
+        "target": "goal: confirm that the problem really exists"
+      },
+      {
+        "label": "next",
+        "gateway": "xor",
+        "share": 0.388,
+        "source": "Verify Issue",
+        "target": "Escalate Ticket"
+      },
+      {
+        "label": "provides",
+        "source": "Verify Issue",
+        "target": "condition: the issue has been confirmed as real"
+      },
+      {
+        "label": "next",
+        "gateway": "xor",
+        "share": 0.594,
+        "source": "Verify Issue",
+        "target": "Isolate Cause"
+      },
+      {
+        "label": "enables",
+        "support": 1.0,
+        "source": "condition: the symptoms have been observed",
+        "target": "Verify Issue"
+      },
+      {
+        "label": "serves",
+        "source": "Escalate Ticket",
+        "target": "goal: get higher-level support"
+      },
+      {
+        "label": "next",
+        "gateway": "xor",
+        "share": 0.5231958762886598,
+        "source": "Escalate Ticket",
+        "target": "Forward Ticket"
+      },
+      {
+        "label": "provides",
+        "source": "Escalate Ticket",
+        "target": "condition: the ticket has been escalated"
+      },
+      {
+        "label": "next",
+        "gateway": "xor",
+        "share": 0.47680412371134023,
+        "source": "Escalate Ticket",
+        "target": "Create Record"
+      },
+      {
+        "label": "enables",
+        "support": 1.0,
+        "source": "condition: the issue has been confirmed as real",
+        "target": "Escalate Ticket"
+      },
+      {
+        "label": "enables",
+        "support": 1.0,
+        "source": "condition: the issue has been confirmed as real",
+        "target": "Isolate Cause"
+      },
+      {
+        "label": "enables",
+        "support": 1.0,
+        "source": "condition: no known fix is available",
+        "target": "Escalate Ticket"
+      },
+      {
+        "label": "serves",
+        "source": "Isolate Cause",
+        "target": "goal: find out what causes the problem"
+      },
+      {
+        "label": "next",
+        "gateway": "seq",
+        "share": 0.9705882352941176,
+        "source": "Isolate Cause",
+        "target": "Apply Fix"
+      },
+      {
+        "label": "provides",
+        "source": "Isolate Cause",
+        "target": "condition: the root cause has been identified"
+      },
+      {
+        "label": "enables",
+        "support": 1.0,
+        "source": "condition: a known fix exists for it",
+        "target": "Isolate Cause"
+      },
+      {
+        "label": "enables",
+        "support": 1.0,
+        "source": "condition: a known fix exists for it",
+        "target": "Apply Fix"
+      },
+      {
+        "label": "serves",
+        "source": "Apply Fix",
+        "target": "goal: resolve the issue"
+      },
+      {
+        "label": "next",
+        "gateway": "seq",
+        "share": 0.9705882352941176,
+        "source": "Apply Fix",
+        "target": "Close Ticket"
+      },
+      {
+        "label": "provides",
+        "source": "Apply Fix",
+        "target": "condition: the issue has been resolved, delegated or documented"
+      },
+      {
+        "label": "enables",
+        "support": 0.9705882352941176,
+        "source": "condition: the root cause has been identified",
+        "target": "Apply Fix"
+      },
+      {
+        "label": "serves",
+        "source": "Forward Ticket",
+        "target": "goal: hand the problem to someone who can solve it"
+      },
+      {
+        "label": "next",
+        "gateway": "seq",
+        "share": 1.0,
+        "source": "Forward Ticket",
+        "target": "Close Ticket"
+      },
+      {
+        "label": "provides",
+        "source": "Forward Ticket",
+        "target": "condition: the issue has been resolved, delegated or documented"
+      },
+      {
+        "label": "enables",
+        "support": 1.0,
+        "source": "condition: the ticket has been escalated",
+        "target": "Forward Ticket"
+      },
+      {
+        "label": "enables",
+        "support": 1.0,
+        "source": "condition: the ticket has been escalated",
+        "target": "Create Record"
+      },
+      {
+        "label": "enables",
+        "support": 1.0,
+        "source": "condition: senior staff are available to take it",
+        "target": "Forward Ticket"
+      },
+      {
+        "label": "serves",
+        "source": "Create Record",
+        "target": "goal: document a problem nobody can solve right now"
+      },
+      {
+        "label": "next",
+        "gateway": "seq",
+        "share": 1.0,
+        "source": "Create Record",
+        "target": "Link Record"
+      },
+      {
+        "label": "provides",
+        "source": "Create Record",
+        "target": "condition: a problem record has been created"
+      },
+      {
+        "label": "enables",
+        "support": 1.0,
+        "source": "condition: no senior staff are available",
+        "target": "Create Record"
+      },
+      {
+        "label": "serves",
+        "source": "Link Record",
+        "target": "goal: connect the new problem to existing knowledge so it can be reused"
+      },
+      {
+        "label": "next",
+        "gateway": "seq",
+        "share": 1.0,
+        "source": "Link Record",
+        "target": "Close Ticket"
+      },
+      {
+        "label": "provides",
+        "source": "Link Record",
+        "target": "condition: the issue has been resolved, delegated or documented"
+      },
+      {
+        "label": "enables",
+        "support": 1.0,
+        "source": "condition: a problem record has been created",
+        "target": "Link Record"
+      },
+      {
+        "label": "serves",
+        "source": "Close Ticket",
+        "target": "goal: end the incident lifecycle"
+      },
+      {
+        "label": "enables",
+        "support": 1.0,
+        "source": "condition: the issue has been resolved, delegated or documented",
+        "target": "Close Ticket"
+      }
+    ]
+  },
+  "cases": {
+    "C0001": [
+      {
+        "activity": "Log Ticket",
+        "time": "2026-01-05 09:01:00+00:00",
+        "sentences": [
+          "Log Ticket was done to register the incident so that it can be handled."
+        ],
+        "warnings": []
+      },
+      {
+        "activity": "Detect Issue",
+        "time": "2026-01-05 10:29:00+00:00",
+        "sentences": [
+          "Detect Issue was done because a ticket had been logged for the request."
+        ],
+        "warnings": []
+      },
+      {
+        "activity": "Verify Issue",
+        "time": "2026-01-05 11:42:00+00:00",
+        "sentences": [
+          "Verify Issue was done because the symptoms had been observed.",
+          "It mattered for what came next: Isolate Cause needed a confirmed issue."
+        ],
+        "warnings": []
+      },
+      {
+        "activity": "Isolate Cause",
+        "time": "2026-01-05 12:33:00+00:00",
+        "sentences": [
+          "Isolate Cause was done because Apply Fix needed an identified root cause.",
+          "It could start because the issue had been confirmed as real and a known fix existed for it."
+        ],
+        "warnings": []
+      },
+      {
+        "activity": "Apply Fix",
+        "time": "2026-01-05 13:42:00+00:00",
+        "sentences": [
+          "Apply Fix was done because the root cause had been identified and a known fix existed for it."
+        ],
+        "warnings": []
+      },
+      {
+        "activity": "Close Ticket",
+        "time": "2026-01-05 13:51:00+00:00",
+        "sentences": [
+          "Close Ticket was done because the issue had been resolved, delegated or documented.",
+          "Its purpose was to end the incident lifecycle."
+        ],
+        "warnings": []
+      }
+    ],
+    "C0007": [
+      {
+        "activity": "Log Ticket",
+        "time": "2026-01-05 13:24:00+00:00",
+        "sentences": [
+          "Log Ticket was done to register the incident so that it can be handled."
+        ],
+        "warnings": []
+      },
+      {
+        "activity": "Detect Issue",
+        "time": "2026-01-05 13:36:00+00:00",
+        "sentences": [
+          "Detect Issue was done because a ticket had been logged for the request."
+        ],
+        "warnings": []
+      },
+      {
+        "activity": "Verify Issue",
+        "time": "2026-01-05 14:38:00+00:00",
+        "sentences": [
+          "Verify Issue was done because the symptoms had been observed.",
+          "It mattered for what came next: Escalate Ticket needed a confirmed issue."
+        ],
+        "warnings": []
+      },
+      {
+        "activity": "Escalate Ticket",
+        "time": "2026-01-05 16:08:00+00:00",
+        "sentences": [
+          "Escalate Ticket was done because the issue had been confirmed as real and no known fix was available.",
+          "It mattered for what came next: Create Record needed an escalated ticket."
+        ],
+        "warnings": []
+      },
+      {
+        "activity": "Create Record",
+        "time": "2026-01-05 16:15:00+00:00",
+        "sentences": [
+          "Create Record was done because the ticket had been escalated and no senior staff were available."
+        ],
+        "warnings": []
+      },
+      {
+        "activity": "Link Record",
+        "time": "2026-01-05 17:05:00+00:00",
+        "sentences": [
+          "Link Record was done because a problem record had been created."
+        ],
+        "warnings": []
+      },
+      {
+        "activity": "Close Ticket",
+        "time": "2026-01-05 18:28:00+00:00",
+        "sentences": [
+          "Close Ticket was done because the issue had been resolved, delegated or documented.",
+          "Its purpose was to end the incident lifecycle."
+        ],
+        "warnings": []
+      }
+    ],
+    "C0088": [
+      {
+        "activity": "Log Ticket",
+        "time": "2026-01-07 14:52:00+00:00",
+        "sentences": [
+          "Log Ticket was done to register the incident so that it can be handled."
+        ],
+        "warnings": []
+      },
+      {
+        "activity": "Detect Issue",
+        "time": "2026-01-07 15:54:00+00:00",
+        "sentences": [
+          "Detect Issue was done because a ticket had been logged for the request."
+        ],
+        "warnings": []
+      },
+      {
+        "activity": "Verify Issue",
+        "time": "2026-01-07 16:17:00+00:00",
+        "sentences": [
+          "Verify Issue was done because the symptoms had been observed.",
+          "Next, the case moved on to Apply Fix."
+        ],
+        "warnings": []
+      },
+      {
+        "activity": "Apply Fix",
+        "time": "2026-01-07 17:13:00+00:00",
+        "sentences": [
+          "Apply Fix was done because a known fix existed for it."
+        ],
+        "warnings": [
+          "Apply Fix was done although the root cause had not been identified yet.",
+          "Apply Fix came right after Verify Issue, which the process model does not allow."
+        ]
+      },
+      {
+        "activity": "Isolate Cause",
+        "time": "2026-01-07 17:19:00+00:00",
+        "sentences": [
+          "Isolate Cause was done because the issue had been confirmed as real and a known fix existed for it.",
+          "Next, the case moved on to Close Ticket."
+        ],
+        "warnings": [
+          "Isolate Cause came right after Apply Fix, which the process model does not allow."
+        ]
+      },
+      {
+        "activity": "Close Ticket",
+        "time": "2026-01-07 18:46:00+00:00",
+        "sentences": [
+          "Close Ticket was done because the issue had been resolved, delegated or documented.",
+          "Its purpose was to end the incident lifecycle."
+        ],
+        "warnings": [
+          "Close Ticket came right after Isolate Cause, which the process model does not allow."
+        ]
+      }
+    ]
+  },
+  "condition_violations": [
+    {
+      "activity": "Apply Fix",
+      "runs": 612,
+      "without_conditions": 18
+    }
+  ],
+  "warnings": []
+}

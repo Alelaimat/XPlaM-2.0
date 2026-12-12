@@ -1,0 +1,132 @@
+# XPlaM-Explain configuration — IT incident resolution (running example of the paper)
+# Everything except `log` is optional. Anything you leave out is mined from the log.
+
+model: incident_model.bpmn        # .bpmn, .pnml or .ptml. Leave it out to discover the model from the log:
+# discover_model_with: inductive  # inductive | alpha | heuristics | ilp
+# noise_threshold: 0.2            # inductive miner: higher = simpler model, rare paths hidden
+# layout: keep                    # keep = use the drawing in your BPMN file; auto = lay it out again
+log: incident_log.csv             # .xes or .csv
+# state_log: incident_states.csv  # optional state-transition log: case_id, timestamp, attribute, value
+columns: {case: case_id, activity: activity, timestamp: timestamp}
+ignore_columns: [resource]        # log columns that are not part of the process state
+
+# ── How to explain ──────────────────────────────────────────────────────────
+# Which explanation(s) each stage gets. Strategies: goal | condition | future.
+# The order matters: the first one leads the sentence.
+strategies:
+  initiation:     [goal]
+  execution_core: [condition]
+  decision_point: [condition, future]
+  closure:        [condition, goal]
+
+combine: true                 # merge several strategies into one paragraph
+show_other_strategies: true   # the unselected explanations stay available under "Other explanations"
+evidence: true                # add "(this held in 97% of the 612 times it ran)"
+future_depth: 1               # 2+ also mentions what comes after the next step
+tense: present                # present = how the process works; past = what happened
+max_conditions: 3
+
+# Stages are detected from the model (start, XOR splits, end). Override here if you disagree.
+stages:
+  Escalate Ticket: decision_point
+
+# ── What the activities mean ────────────────────────────────────────────────
+# goal:        why the activity exists (goal-based)
+# conditions:  ids from the `conditions` list below (condition-based)
+# strategies:  override the stage default for this one activity
+activities:
+  Log Ticket:
+    goal: register the incident so that it can be handled
+  Detect Issue:
+    goal: identify the symptoms of the problem
+    conditions: [ticket_logged]
+  Verify Issue:
+    goal: confirm that the problem really exists
+    conditions: [symptoms_observed]
+  Isolate Cause:
+    goal: find out what causes the problem
+    conditions: [issue_verified, known_fix]
+    strategies: [future, condition]      # trainees ask "why bother?" here — lead with what it enables
+  Apply Fix:
+    goal: resolve the issue
+    conditions: [root_cause_identified, known_fix]
+  Escalate Ticket:
+    goal: get higher-level support
+    conditions: [issue_verified, no_known_fix]
+  Forward Ticket:
+    goal: hand the problem to someone who can solve it
+    conditions: [escalated, staff_available]
+  Create Record:
+    goal: document a problem nobody can solve right now
+    conditions: [escalated, no_staff]
+  Link Record:
+    goal: connect the new problem to existing knowledge so it can be reused
+    conditions: [record_created]
+  Close Ticket:
+    goal: end the incident lifecycle
+    conditions: [ticket_handled]
+
+# ── Conditions ──────────────────────────────────────────────────────────────
+# text:      how it reads after "because" / "once"
+# needs:     (optional) how it reads after "X needs …" — enables "T1 is done because T2 needs …"
+# not_text:  (optional) used when a case breaks the condition
+# check:     an expression over the process state (log columns) just before the activity
+conditions:
+  ticket_logged:
+    text: a ticket has been logged for the request
+    needs: a logged ticket
+    check: ticket_status == 'logged'
+  symptoms_observed:
+    text: the symptoms have been observed
+    needs: observed symptoms
+    check: symptoms == 'observed'
+  issue_verified:
+    text: the issue has been confirmed as real
+    needs: a confirmed issue
+    not_text: the issue had not been confirmed
+    check: issue_verified == True
+  known_fix:
+    text: a known fix exists for it
+    needs: a known fix
+    check: known_fix == True
+  no_known_fix:
+    text: no known fix is available
+    check: known_fix == False
+  root_cause_identified:
+    text: the root cause has been identified
+    needs: an identified root cause
+    not_text: the root cause had not been identified yet
+    check: root_cause == 'identified'
+  escalated:
+    text: the ticket has been escalated
+    needs: an escalated ticket
+    check: escalated == True
+  staff_available:
+    text: senior staff are available to take it
+    check: staff_available == True
+  no_staff:
+    text: no senior staff are available
+    check: staff_available == False
+  record_created:
+    text: a problem record has been created
+    needs: a problem record
+    check: problem_record == 'created'
+  ticket_handled:
+    text: the issue has been resolved, delegated or documented
+    needs: a resolved, delegated or documented issue
+    not_text: the issue had not been resolved, delegated or documented
+    check: ticket_status in ['resolved', 'delegated', 'documented']
+
+attribute_names:          # readable names for mined conditions/effects
+  ticket_status: ticket status
+  known_fix: known fix
+
+# templates:              # change any sentence pattern, e.g.
+#   needs_clause: "{next} requires {needs}"
+
+cases: [C0001, C0007, C0088]     # also narrate these cases step by step (+ any you pass with --case)
+
+output:
+  dir: output
+  formats: [html, bpmn, md, json, graphml]
+  title: IT incident resolution — explained
